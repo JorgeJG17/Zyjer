@@ -12,10 +12,6 @@
     <string name="copiar_dia">Copiar día</string>
     <string name="copiar_ejercicio">Copiar ejercicio</string>
     <string name="copiar_ejercicio_anterior">Añadir de un día anterior</string>
-    <string name="imagen_ampliada">Imagen ampliada de %1$s</string>
-    <string name="imagen_ejercicio_sin_asignar">Imagen del ejercicio sin asignar</string>
-    <string name="cerrar_imagen_ampliada">Cerrar imagen ampliada</string>
-    <string name="ayuda_imagen_ampliada">Pellizca para ampliar · Doble toque para ajustar</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>

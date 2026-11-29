@@ -6,72 +6,78 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#292929"
-    tools:context=".eventos.VentanaEventos">
+    tools:context=".eventos.ventanaEventos">
 
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:fillViewport="true"
+    <TextView
+        android:id="@+id/textView9"
+        android:layout_width="320dp"
+        android:layout_height="36dp"
+        android:fontFamily="@font/departuremonoregular"
+        android:gravity="center"
+        android:text="Eventos"
+        android:textColor="#FFFFFF"
+        android:textColorLink="#000000"
+        android:textSize="30sp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.056" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="@dimen/screen_padding">
+    <ImageView
+        android:id="@+id/evento3"
+        android:layout_width="363dp"
+        android:layout_height="153dp"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:contentDescription="Icono"
+        android:onClick="onEvento"
+        android:fadingEdge="none"
+        android:focusable="true"
+        android:requiresFadingEdge="none"
+        android:src="@drawable/eventos_signo"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.863" />
 
-            <TextView
-                android:id="@+id/textView9"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/departuremonoregular"
-                android:gravity="center"
-                android:text="Eventos"
-                android:textColor="#FFFFFF"
-                android:textSize="30sp" />
+    <ImageView
+        android:id="@+id/evento2"
+        android:layout_width="363dp"
+        android:layout_height="153dp"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:contentDescription="Icono"
+        android:onClick="onEvento"
+        android:fadingEdge="none"
+        android:focusable="true"
+        android:requiresFadingEdge="none"
+        android:src="@drawable/eventos_summerd"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.536" />
 
-            <ImageView
-                android:id="@+id/evento1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/screen_spacing"
-                android:adjustViewBounds="true"
-                android:clickable="true"
-                android:contentDescription="Evento"
-                android:focusable="true"
-                android:onClick="onEvento"
-                android:scaleType="fitCenter"
-                android:src="@drawable/eventos_origen" />
+    <ImageView
+        android:id="@+id/evento1"
+        android:layout_width="363dp"
+        android:layout_height="153dp"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:contentDescription="Icono"
+        android:onClick="onEvento"
+        android:fadingEdge="none"
+        android:focusable="true"
+        android:requiresFadingEdge="none"
+        android:src="@drawable/eventos_origen"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.23" />
 
-            <ImageView
-                android:id="@+id/evento2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/screen_spacing"
-                android:adjustViewBounds="true"
-                android:clickable="true"
-                android:contentDescription="Evento"
-                android:focusable="true"
-                android:onClick="onEvento"
-                android:scaleType="fitCenter"
-                android:src="@drawable/eventos_summerd" />
 
-            <ImageView
-                android:id="@+id/evento3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/screen_spacing"
-                android:adjustViewBounds="true"
-                android:clickable="true"
-                android:contentDescription="Evento"
-                android:focusable="true"
-                android:onClick="onEvento"
-                android:scaleType="fitCenter"
-                android:src="@drawable/eventos_signo" />
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

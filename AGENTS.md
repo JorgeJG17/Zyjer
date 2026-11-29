@@ -1,47 +1,37 @@
-# ZyJer
-Es un proyecto creado para ayudarte a organizar y seguir tus rutinas de entrenamiento de forma simple, rápida y desde tu móvil. Nace de una necesidad personal: eliminar la fricción en el gimnasio. Mientras que las aplicaciones comerciales se han vuelto pesadas, llenas de publicidad y dependientes de una conexión a internet, ZyJer apuesta por la velocidad radical y la privacidad total. Dirigido a personas que quieren entrenar sin distracciones.
+# Repository Guidelines
 
-## Stack
-- Lenguaje: Java, XML layouts
-- Framework / runtime: Android SDK / AndroidX / Android Runtime (ART)
-- Base de datos: SQL con SQLite
+## Project Structure & Module Organization
 
-## Comandos
-- (Sin comandos aún)
-## Estructura del proyecto
-- `app\src\main\java\app\jjg\zyjer` — Código principal, donde se encuentra el resto de carpetas y MainActivity(en desuso) y ventanaAjuste
-- `calendario/` — Contiene las clases: Calendario y CalendarioDecorator
-- `database/` — Contiene las clases: CaledarTL, EjerciciosTL, HistorialTL, PesajeTL, RutinasTL y las   clases de conexión con la base de datos; ConexionSQLite y Modelo 
-- `eventos/` — En desuso
-- `notificaciones/` — Contiene las clases: NotificacionesEntrenamiento y RecordatorioEntrenamientoReceiver
-- `pesaje/` — Contiene la clase: ventanaPesaje
-- `ui/` — Contiene las clases: ResponsiveUi y ZoomableImageView
-- `ventanascrear/` — Contiene las clases: ventanaEjercicios y ventanaRutinas
-- `ventanasentrenar/` — Contiene las clases: ventana_dias, ventana_entrenar (Main), ventanaEntrenamientoTarjetas, ventanaRutEjerc
-- `ventanashistorial/` — Contiene las clases: ventanaBTejer, ventanaHistorial
+This is a single-module Android app (`app`) written primarily in Java, with XML layouts and SQLite persistence. Production code lives in `app/src/main/java/app/jjg/nanogym/`; group new screens by feature, such as `ventanasentrenar/`, `pesaje/`, or `calendario/`. Database helpers and transfer objects belong in `database/`.
 
-## Convenciones
-- [Estilo de nombres; camelCase para variables y funciones. Y PascalCase para clases]
-- [Dónde van los tests (sin ubicación aún)]
-- [Manejo de errores (sin ubicación aún)]
-- [Patrón a seguir, utilizar comentarios en Java o Xml para explicar brevemente una nueva función o un cambio realizado (se comentan los cambios o decisiones cuya intención no resulte evidente), en los comentarios no podemos usar ni 'ñ' ni 'tildes'. No ponemos tildes, y en vez de poner 'ñ' usamos doble 'n']
+UI resources are under `app/src/main/res/`: layouts in `layout/`, reusable backgrounds in `drawable/`, and strings, colors, dimensions, and themes in `values/`. SQL seed/migration assets are in `app/src/main/assets/`. Unit tests and device tests live in `app/src/test/` and `app/src/androidTest/`, respectively.
 
-## No hagas
-- Regla de seguridad, preguntar siempre antes de aplicar algún cambio en las clases Modelo y ConexionSQLite
-- Si surge, plantear una migración de datos de una tabla a otra nueva, de una base de datos a otra, etc. Siempre preguntar y crear un plan solo para eso.
+## Build, Test, and Development Commands
 
-## Flujo de trabajo
-- Para tareas pequeñas, localizadas y de bajo riesgo, se puede actuar sin presentar un plan previo.
-- Antes de realizar una tarea grande o no trivial, propón un plan claro y espera mi aprobación antes de modificar archivos.
-- Se considera una tarea grande o no trivial aquella que afecta a varios archivos, cambia el comportamiento principal, modifica la arquitectura, la navegación, la base de datos o puede introducir riesgos importantes.
-- Si proporciono mi propio plan, revísalo antes de actuar. Indica posibles problemas, riesgos, dudas y mejoras. Después, espera mi confirmación antes de ejecutarlo, aunque el plan parezca correcto.
-- Una vez aprobado un plan, síguelo. Si durante la implementación necesitas desviarte de forma importante, detente, explica el motivo y solicita una nueva confirmación.
-- Al terminar una tarea, haces una lista para decirme qué cambiaste o implementaste para que lo
-revise, indicando clases y líneas.
-- Si no estás seguro al 80%, pregunta. No inventes.
+Run commands from the repository root on Windows:
 
-## Documentación
-- La especificación técnica y de producto vigente está en `spec/`.
-- Antes de planificar o implementar una feature, revisar `spec/constitution/` y su carpeta correspondiente en `spec/features/`.
-- La documentación de Notion (“Documentación de ZyJer”) es únicamente documentación humana y no debe utilizarse como fuente de requisitos técnicos.
-- Si existe conflicto, prevalece siempre `spec/`.
+```powershell
+.\gradlew.bat :app:assembleDebug    # builds a debug APK
+.\gradlew.bat :app:testDebugUnitTest # runs local JUnit tests
+.\gradlew.bat :app:connectedDebugAndroidTest # runs device/emulator tests
+```
+
+Use Android Studio to run the `app` configuration on an emulator or physical device. The project uses compile SDK 35, min SDK 26, and Java 8 compatibility.
+
+## Coding Style & Naming Conventions
+
+Use four-space indentation in Java and XML. Keep Java packages lowercase and feature-oriented. Existing classes use names such as `ventanaPesaje`, `ConexionSQLite`, and `RutinasTL`; match the surrounding feature's convention rather than renaming unrelated code. Name layouts `activity_<screen>.xml`, drawables with lowercase underscores (for example, `halloween_action_button.xml`), and resource IDs descriptively.
+
+Preserve existing view IDs and `android:onClick` method names when changing layouts: they are connected directly to activity code. Put user-facing text in `values/strings.xml` for new work where practical.
+
+## Testing Guidelines
+
+Add focused JUnit tests for non-Android logic under `app/src/test/java`; use `*Test.java` names. Add Espresso/instrumented coverage under `app/src/androidTest/java` for navigation, persistence, or view interactions. At minimum, run the applicable Gradle test task and `:app:assembleDebug` before submitting UI or database changes.
+
+## Commit & Pull Request Guidelines
+
+History uses short, descriptive messages, often with a scope/version prefix (for example, `Referencia - Version 1.4Beta` or `Update README.md`). Prefer an imperative summary such as `Add pesaje validation`. Keep commits focused. Pull requests should explain the user-visible change, list validation performed, link any relevant issue, and include screenshots for layout or visual changes.
+
+## Configuration & Data Safety
+
+Do not commit local SDK paths, keystores, database dumps, or generated `app/build/` output. Review SQLite schema and asset changes carefully because they affect existing user data.
