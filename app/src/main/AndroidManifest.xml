@@ -32,28 +32,28 @@
             android:name=".calendario.Calendario"
             android:exported="false" />
         <activity
-            android:name=".pesaje.VentanaPesaje"
+            android:name=".pesaje.ventanaPesaje"
             android:exported="false" />
         <activity
-            android:name=".eventos.TipoEventos"
+            android:name=".eventos.tipo_Eventos"
             android:exported="false" />
         <activity
-            android:name=".eventos.EjerEventos"
+            android:name=".eventos.ejer_eventos"
             android:exported="false" />
         <activity
-            android:name=".eventos.DiasEventos"
+            android:name=".eventos.dias_Eventos"
             android:exported="false" />
         <activity
-            android:name=".eventos.VentanaEventos"
+            android:name=".eventos.ventanaEventos"
             android:exported="false" />
         <activity
-            android:name=".VentanaAjuste"
+            android:name=".ventanaAjuste"
             android:exported="false" />
         <activity
-            android:name=".ventanashistorial.VentanaHistorial"
+            android:name=".ventanashistorial.ventanaHistorial"
             android:exported="false" />
         <activity
-            android:name=".ventanashistorial.VentanaBTejer"
+            android:name=".ventanashistorial.ventanaBTejer"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
@@ -66,28 +66,28 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ventanasentrenar.VentanaRutEjerc"
+            android:name=".ventanasentrenar.ventanaRutEjerc"
             android:exported="false"
             android:screenOrientation="portrait" /> <!-- Para desactiivar la rotacion, solo vertical -->
         <activity
-            android:name=".ventanasentrenar.VentanaEntrenamientoTarjetas"
+            android:name=".ventanasentrenar.ventanaEntrenamientoTarjetas"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ventanasentrenar.VentanaEntrenar"
+            android:name=".ventanasentrenar.ventana_entrenar"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ventanascrear.VentanaEjercicios"
+            android:name=".ventanascrear.ventanaEjercicios"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.GymRutinaProyect" />
         <activity
-            android:name=".ventanascrear.VentanaRutinas"
+            android:name=".ventanascrear.ventanaRutinas"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ventanasentrenar.VentanaDias"
+            android:name=".ventanasentrenar.ventana_dias"
             android:exported="false"
             android:screenOrientation="portrait" />
 
