@@ -36,8 +36,8 @@ import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.CaledarTL;
 import app.jjg.zyjer.database.HistorialTL;
 import app.jjg.zyjer.database.Modelo;
-import app.jjg.zyjer.ventanasentrenar.ventana_entrenar;
-import app.jjg.zyjer.ventanashistorial.ventanaHistorial;
+import app.jjg.zyjer.ventanasentrenar.VentanaEntrenar;
+import app.jjg.zyjer.ventanashistorial.VentanaHistorial;
 
 public class Calendario extends AppCompatActivity {
 

@@ -33,7 +33,7 @@ public class Modelo {
     }
 
     //Metodo para insertar rutinas
-    public int InsertaRutina(Context context, RutinasTL dto){
+    public int insertaRutina(Context context, RutinasTL dto){
         int res;
         SQLiteDatabase db = this.getConn(context);
         try (Cursor resultados = db.rawQuery("SELECT COUNT(1) FROM tlrutinas WHERE nombre = ?",
@@ -56,7 +56,7 @@ public class Modelo {
     }
 
     //Metodo para insertar ejercicios
-    public int InsertaEjercicios(Context context, EjerciciosTL dto){
+    public int insertaEjercicios(Context context, EjerciciosTL dto){
         int res = 3333;
         SQLiteDatabase db = this.getConn(context);
         db.beginTransaction();
@@ -68,7 +68,7 @@ public class Modelo {
             valores.put("series", Integer.parseInt(dto.getSeries()));
             valores.put("repes", Integer.parseInt(dto.getRepes()));
             valores.put("peso", Double.parseDouble(dto.getPeso()));
-            valores.put("orden", SiguienteOrdenDia(db, Integer.parseInt(dto.getIdRutina()),
+            valores.put("orden", siguienteOrdenDia(db, Integer.parseInt(dto.getIdRutina()),
                     Integer.parseInt(dto.getDia())));
             long id = db.insertOrThrow("tlejercicios", null, valores);
             ContentValues historial = new ContentValues();
@@ -89,7 +89,7 @@ public class Modelo {
     }
 
     // Un registro puede pertenecer a dos dias como maximo; ambos comparten datos e historial.
-    public int CompartirEjercicio(Context context, int idRutina, int idEjercicio, int diaDestino) {
+    public int compartirEjercicio(Context context, int idRutina, int idEjercicio, int diaDestino) {
         SQLiteDatabase db = getConn(context);
         int resultado = 3333;
         db.beginTransaction();
@@ -107,7 +107,7 @@ public class Modelo {
                 } else if (diaDestino > 0 && secundario <= 0) {
                     ContentValues valores = new ContentValues();
                     valores.put("dia_secundario", diaDestino);
-                    valores.put("orden_secundario", SiguienteOrdenDia(db, idRutina, diaDestino));
+                    valores.put("orden_secundario", siguienteOrdenDia(db, idRutina, diaDestino));
                     resultado = db.update("tlejercicios", valores, "id = ?",
                             new String[]{String.valueOf(idEjercicio)}) == 1 ? 1 : 3333;
                 } else {
@@ -126,7 +126,7 @@ public class Modelo {
 
 
     //Metodo para compartir un dia completo
-    public int CompartirDia(Context context, int idRutina, int diaOrigen, int diaDestino) {
+    public int compartirDia(Context context, int idRutina, int diaOrigen, int diaDestino) {
         //El día origen debe ser anterior al dia que se esta creando.
         if (diaOrigen < 1 || diaOrigen >= diaDestino) return 3333;
 
@@ -145,7 +145,7 @@ public class Modelo {
                 "ELSE COALESCE(orden_secundario, id) END, id",
                 new String[]{rutina, String.valueOf(diaOrigen), String.valueOf(diaOrigen),
                         String.valueOf(diaOrigen)})) {
-            int siguienteOrdenDestino = SiguienteOrdenDia(db, idRutina, diaDestino);
+            int siguienteOrdenDestino = siguienteOrdenDia(db, idRutina, diaDestino);
             if (!origen.moveToFirst()) {
                 resultado = 4; //El día origen está vacío.
             } else {
@@ -195,7 +195,7 @@ public class Modelo {
     }
 
     //Metodo para sacar ejercicios anteriores a un dia concreto y que dia_secundario sea null o menor que cero
-    public Cursor SeleccionarEjerciciosAnteriores(Context context, int idRutina, int diaActual) {
+    public Cursor seleccionarEjerciciosAnteriores(Context context, int idRutina, int diaActual) {
         SQLiteDatabase db = getConn(context);
         return db.rawQuery("SELECT id, nombre, dia, dia_secundario FROM tlejercicios " +
                 "WHERE idrutinas = ? AND (dia < ? OR (dia_secundario > 0 AND dia_secundario < ?)) " +
@@ -205,7 +205,7 @@ public class Modelo {
 
     //Devuelve la primera posicion libre del dia, independientemente de que los ejercicios
     //pertenezcan a ese dia como principal o como secundario.
-    private int SiguienteOrdenDia(SQLiteDatabase db, int idRutina, int dia) {
+    private int siguienteOrdenDia(SQLiteDatabase db, int idRutina, int dia) {
         String diaTexto = String.valueOf(dia);
         //Elige el maximo del orden pero elige orden o orden secundario sugun donde este el dia guardado
         //en dia o dia_secundario
@@ -220,7 +220,7 @@ public class Modelo {
     }
 
     //Buscamos el id rutina por el nombre de la rutina ya que es unico tambien
-    public int SeleccionarIdRutina(Context context, RutinasTL dto){
+    public int seleccionarIdRutina(Context context, RutinasTL dto){
         SQLiteDatabase db = this.getConn(context);
         int id = -1;
         try (Cursor resultados = db.rawQuery("SELECT id FROM tlrutinas WHERE nombre = ?",
@@ -235,7 +235,7 @@ public class Modelo {
 
     //Solucionar problema de cerrar db donde devolvemos un cursos // donde no devolvemos un cursor cierra perfectamente
     //Consulta para sacar las rutinas que tiene creadas en la DB
-    public Cursor SeleccionarRutinas(Context context){
+    public Cursor seleccionarRutinas(Context context){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
 
@@ -247,7 +247,7 @@ public class Modelo {
     }
 
     //Consulta para sacar los dias de una rutina
-    public Cursor SeleccionarDias(Context context, int idRutina){
+    public Cursor seleccionarDias(Context context, int idRutina){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
 
@@ -259,7 +259,7 @@ public class Modelo {
     }
 
     //Consulta para sacar los ejercicios de una rutina y dia
-    public Cursor SeleccionarEjercicos(Context context, int idRutina, int dia){
+    public Cursor seleccionarEjercicos(Context context, int idRutina, int dia){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
 
@@ -277,7 +277,7 @@ public class Modelo {
     }
 
     //Consulta para sacar el historial de un ejercicio
-    public Cursor  SeleccionarHistorial(Context context, int idEjercicio){
+    public Cursor  seleccionarHistorial(Context context, int idEjercicio){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
 
@@ -289,7 +289,7 @@ public class Modelo {
     }
 
     //Metodo para actualizar los datos de la tabla de ejercicios, peso, repes, series
-    public int ActualizarDatosTabla(Context context, EjerciciosTL dto, boolean evento){
+    public int actualizarDatosTabla(Context context, EjerciciosTL dto, boolean evento){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
         int res;
@@ -318,7 +318,7 @@ public class Modelo {
                 //Si el peso nuevo es diferente al que estaba antes entoces insertamos como historial del ejercicioo
                 if(Double.parseDouble(dto.getPeso()) != resultados.getDouble(0)){
 
-                    db.execSQL(InsertarHistorial(dto));
+                    db.execSQL(insertarHistorial(dto));
                 }
 
                 db.execSQL(sql);
@@ -334,7 +334,7 @@ public class Modelo {
 
 
     //Metodo para eliminar una rutina, sus ejercicios y las imagenes privadas asociadas rn lod ejercicios.
-    public int EliminarRutina(Context context, int idRutina){
+    public int eliminarRutina(Context context, int idRutina){
         SQLiteDatabase db = this.getConn(context);
         List<String> rutasImagenes = new ArrayList<>();
         // Array con los valores que sustituiran a los ? de la consulta SQL.
@@ -379,7 +379,7 @@ public class Modelo {
     }
 
     //Metodo para insetar en Historial //TASK 15
-    private String InsertarHistorial(EjerciciosTL dto){
+    private String insertarHistorial(EjerciciosTL dto){
 
         LocalDate fecha = LocalDate.now();
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -393,7 +393,7 @@ public class Modelo {
 
     //TASK 6
     //Metodo para seleccionar el nombre del dia y rutina que llega por parametros
-    public String SeleccionarTipDia(Context context, int idRutina, int dia){
+    public String seleccionarTipDia(Context context, int idRutina, int dia){
         SQLiteDatabase db = this.getConn(context);
         String nom_d = "";
         String[] args = {String.valueOf(idRutina), String.valueOf(dia)};
@@ -409,7 +409,7 @@ public class Modelo {
 
     //TASK 6
     //Metodo para actualizar el nombre del dia de una rutina
-    public  int ActualizarNomDia(Context context, int idRutina, int dia, String nd){
+    public  int actualizarNomDia(Context context, int idRutina, int dia, String nd){
         SQLiteDatabase db = this.getConn(context);
         int res;
         try{
@@ -446,7 +446,7 @@ public class Modelo {
     }
 
     //Consulta para sacar los dias de un evento TASK 5
-    public Cursor SeleccionarDiasEV(Context context, int idEvento){
+    public Cursor seleccionarDiasEV(Context context, int idEvento){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
 
@@ -457,7 +457,7 @@ public class Modelo {
         return resultados; //Devolvemos nuemro los días  deL EVENTO encontradas en la db
     }
 
-    public int SeleccionaridEvento(Context context, String cod){
+    public int seleccionarIdEvento(Context context, String cod){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
         int id;
@@ -476,7 +476,7 @@ public class Modelo {
 
 
     //Consulta para sacar los ejercicios de una rutina y dia
-    public Cursor SeleccionarEjerciciosEventos(Context context, int idEvento, int dia, int tipo){
+    public Cursor seleccionarEjerciciosEventos(Context context, int idEvento, int dia, int tipo){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
 
@@ -490,7 +490,7 @@ public class Modelo {
 
     //Actualiza solamente el orden correspondiente al dio que esta viendo el usuario.
     //tenemos que tener encuenta tanto el campo dia como dia secundario paras aber si actualizar el orde o orden_secundario
-    public int ActualizarOrdenTabla(Context context, int ord, int idejer, int idrut, int diaActual){
+    public int actualizarOrdenTabla(Context context, int ord, int idejer, int idrut, int diaActual){
         SQLiteDatabase db = this.getConn(context);
         int res = 3333;
         try (Cursor ejercicio = db.query("tlejercicios",
@@ -528,7 +528,7 @@ public class Modelo {
 
     //Metodo para eliminar un ejerc, se borran el ejercicio y imagen en caso de existir
     //Pero ahora teninedo en cuenta el temas de dias
-    public int EliminarEjercicio(Context context, int idejer, int diaActual){
+    public int eliminarEjercicio(Context context, int idejer, int diaActual){
         SQLiteDatabase db = this.getConn(context);
         int res = 3333;
         String[] idArg = {String.valueOf(idejer)};
@@ -587,7 +587,7 @@ public class Modelo {
     }
 
     /** Devuelve la ruta privada de la imagen asociada al ejercicio, o null si todavía no se ha elegido una. */
-    public String SeleccionarRutaImagenEjercicio(Context context, int idEjercicio) {
+    public String seleccionarRutaImagenEjercicio(Context context, int idEjercicio) {
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados = db.query("tlimagenes", new String[]{"ruta"}, "idejercicio = ?",
                 new String[]{String.valueOf(idEjercicio)}, null, null, null);
@@ -598,7 +598,7 @@ public class Modelo {
     }
 
     /** Guarda la ruta privada de la imagen. Las restricciones UNIQUE protegen ambos lados de la relacion. */
-    public int GuardarRutaImagenEjercicio(Context context, int idEjercicio, String ruta) {
+    public int guardarRutaImagenEjercicio(Context context, int idEjercicio, String ruta) {
         SQLiteDatabase db = this.getConn(context);
         ContentValues valores = new ContentValues();
         valores.put("idejercicio", idEjercicio);
@@ -624,7 +624,7 @@ public class Modelo {
     }
 
     ///Elimina la asociacion de imagen de un ejercicio y el archivo privado que guardaba su contenido.
-    public int EliminarImagenEjercicio(Context context, int idEjercicio) {
+    public int eliminarImagenEjercicio(Context context, int idEjercicio) {
         SQLiteDatabase db = this.getConn(context);
         String rutaImagen = null;
 
@@ -646,7 +646,7 @@ public class Modelo {
     }
 
     //Consulta para sacar el historial de pesaje
-    public Cursor SeleccionarPesaje(Context context){
+    public Cursor seleccionarPesaje(Context context){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
 
@@ -658,7 +658,7 @@ public class Modelo {
     }
 
     //Metodo para insetar en Pesaje
-    public int InsertarPesaje(Context context, PesajeTL dto){
+    public int insertarPesaje(Context context, PesajeTL dto){
         int res;
         String sqlIP = "INSERT INTO tlpesaje (peso, date) VALUES ('"+ dto.getPeso() +"','"+ dto.getDate() +"')";
         SQLiteDatabase db = this.getConn(context);
@@ -675,7 +675,7 @@ public class Modelo {
 
 
     //Consulta para sacar el calendario de un ejercicio
-    public Cursor SeleccionarCalendario(Context context){
+    public Cursor seleccionarCalendario(Context context){
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
 
@@ -687,7 +687,7 @@ public class Modelo {
     }
 
     //Consulta insetar el calendario de un ejercicio
-    public int InsertarCalendario(Context context,org.threeten.bp.LocalDate fecha){
+    public int insertarCalendario(Context context,org.threeten.bp.LocalDate fecha){
         SQLiteDatabase db = this.getConn(context);
         int res;
         //LocalDate fecha = LocalDate.now();
@@ -710,7 +710,7 @@ public class Modelo {
 
     //Comprueba si existe un entrenamiento guardado para una fecha concreta del calendario.
     //Para saber si mostrar o no las notificacion, delvolvemos true o false
-    public boolean HayEntrenamientoEnFecha(Context context, LocalDate fecha) {
+    public boolean hayEntrenamientoEnFecha(Context context, LocalDate fecha) {
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados = db.rawQuery(
                 "SELECT 1 FROM tlcalendar WHERE date = ? LIMIT 1",
@@ -722,7 +722,7 @@ public class Modelo {
     }
 
     //Comprueba si el entrenamiento de una fecha sigue pendiente de registrar.
-    public boolean HayEntrenamientoPendienteEnFecha(Context context, LocalDate fecha) {
+    public boolean hayEntrenamientoPendienteEnFecha(Context context, LocalDate fecha) {
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados = db.rawQuery(
                 "SELECT 1 FROM tlcalendar WHERE date = ? AND estado = 2 LIMIT 1",
@@ -734,7 +734,7 @@ public class Modelo {
     }
 
     //Inserta, desde hoy hasta el 31 de diciembre, los dias semanales elegidos sin tocar fechas ya existentes.
-    public int InsertarEntrenamientosSemanales(Context context, boolean[] diasSeleccionados, int estado) {
+    public int insertarEntrenamientosSemanales(Context context, boolean[] diasSeleccionados, int estado) {
         SQLiteDatabase db = this.getConn(context);
         int insertados = 0;
         LocalDate fecha = LocalDate.now(); //fecha de hoy
@@ -772,7 +772,7 @@ public class Modelo {
     }
 
     //Consulta para borrarrun dia el calendario
-    public int BorrarCalendario(Context context, org.threeten.bp.LocalDate date) {
+    public int borrarCalendario(Context context, org.threeten.bp.LocalDate date) {
 
         SQLiteDatabase db = this.getConn(context);
         Cursor resultados;
@@ -795,7 +795,7 @@ public class Modelo {
     }
 
     //Metodo para marcar en el calendario el estado de una fecha ya guardada en la bd
-    public int MarcarCalendario(Context context, int estado, org.threeten.bp.LocalDate date){
+    public int marcarCalendario(Context context, int estado, org.threeten.bp.LocalDate date){
         SQLiteDatabase db = this.getConn(context);
 
 

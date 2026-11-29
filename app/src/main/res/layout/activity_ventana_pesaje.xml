@@ -3,88 +3,79 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:background="@drawable/halloween_screen_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".pesaje.ventanaPesaje">
+    android:background="@drawable/halloween_screen_background"
+    tools:context=".pesaje.VentanaPesaje">
 
-
-    <TableLayout
-        android:id="@+id/tableLayout"
-        android:layout_width="415dp"
-        android:layout_height="413dp"
-        android:background="@drawable/halloween_routines_panel"
-        android:padding="16dp"
-        android:showDividers="middle"
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.094">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Cabecera de la tabla con los títulos de las columnas -->
-        <TableRow android:layout_width="312dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
 
-            <TextView
-                android:layout_width="168dp"
+            <TableLayout
+                android:id="@+id/tableLayout"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#FFFFFF"
-                android:divider="?android:attr/dividerHorizontal"
-                android:padding="8dp"
-                android:text="Fecha"
-                android:textStyle="bold" />
+                android:background="@drawable/halloween_routines_panel"
+                android:padding="@dimen/screen_padding"
+                android:shrinkColumns="*"
+                android:showDividers="middle"
+                android:stretchColumns="*">
 
-            <TextView
-                android:layout_width="145dp"
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="#FFFFFF"
+                        android:padding="8dp"
+                        android:text="Fecha"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="#FFFFFF"
+                        android:gravity="center"
+                        android:padding="8dp"
+                        android:text="Peso"
+                        android:textStyle="bold" />
+                </TableRow>
+            </TableLayout>
+
+            <Button
+                android:id="@+id/button10"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#FFFFFF"
-                android:gravity="center"
-                android:padding="8dp"
-                android:text="Peso"
-                android:textStyle="bold" />
-        </TableRow>
+                android:layout_marginTop="@dimen/screen_spacing"
+                android:background="@drawable/halloween_action_button"
+                android:fontFamily="@font/departuremonoregular"
+                android:minHeight="@dimen/minimum_touch_target"
+                android:onClick="onPesaje"
+                android:text="Registrar un nuevo pesaje"
+                android:textSize="12sp"
+                app:backgroundTint="@null" />
 
-
-    </TableLayout>
-
-    <!--<Button
-        android:id="@+id/button10"
-        android:layout_width="242dp"
-        android:layout_height="42dp"
-        android:onClick="onPesaje"
-        android:text="Registrar un nuevo pesaje"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.652" />-->
-
-    <Button
-        android:id="@+id/button10"
-        android:layout_width="247dp"
-        android:layout_height="42dp"
-        android:background="@drawable/halloween_action_button"
-        android:fontFamily="@font/departuremonoregular"
-        android:onClick="onPesaje"
-        android:text="Registrar un nuevo pesaje"
-        android:textSize="12sp"
-        app:backgroundTint="@null"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.651"
-        tools:ignore="MissingConstraints" />
-
-    <com.github.mikephil.charting.charts.LineChart
-        android:id="@+id/lineChart"
-        android:layout_width="376dp"
-        android:layout_height="193dp"
-        android:layout_margin="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.962" />
-
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/lineChart"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/chart_height"
+                android:layout_marginTop="@dimen/screen_spacing" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

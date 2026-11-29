@@ -11,32 +11,36 @@
         android:layout_margin="8dp"
         android:background="@drawable/training_exercise_card"
         android:gravity="center_horizontal"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="@dimen/screen_spacing">
 
         <ImageView
             android:id="@+id/iv_ejercicio"
-            android:layout_width="254dp"
-            android:layout_height="310dp"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/exercise_image_height"
             android:adjustViewBounds="true"
+            android:background="#121212"
             android:contentDescription="Imagen del ejercicio"
-            android:scaleType="centerCrop"
+            android:foreground="?attr/selectableItemBackground"
+            android:scaleType="fitCenter"
             android:src="@android:drawable/ic_menu_gallery" />
-        <Button android:id="@+id/bt_imagen_ejercicio" android:fontFamily="@font/departuremonoregular" android:background="@drawable/halloween_action_button"  app:backgroundTint="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Elegir imagen" />
+        <Button android:id="@+id/bt_imagen_ejercicio" android:fontFamily="@font/departuremonoregular" android:background="@drawable/halloween_action_button" app:backgroundTint="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="@dimen/minimum_touch_target" android:text="Elegir imagen" />
         <Button
             android:id="@+id/bt_borrar_imagen_ejercicio"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/halloween_action_button"
             android:fontFamily="@font/departuremonoregular"
+            android:minHeight="@dimen/minimum_touch_target"
             android:text="Borrar imagen"
             android:visibility="gone"
             app:backgroundTint="@null" />
         <TextView android:id="@+id/tv_nombre_ejercicio" android:textColor="#f3f3f3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:textSize="24sp" android:textStyle="bold" />
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
-            <EditText android:id="@+id/et_series_tarjeta" android:textColor="#f3f3f3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:hint="Series" android:inputType="number" />
-            <EditText android:id="@+id/et_repes_tarjeta" android:textColor="#f3f3f3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:hint="Repes" android:inputType="number" />
-            <EditText android:id="@+id/et_peso_tarjeta" android:textColor="#f3f3f3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:hint="Peso" android:inputType="numberDecimal" />
+            <EditText android:id="@+id/et_series_tarjeta" android:textColor="#f3f3f3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:hint="Series" android:inputType="number" android:minWidth="0dp" />
+            <EditText android:id="@+id/et_repes_tarjeta" android:textColor="#f3f3f3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:hint="Repes" android:inputType="number" android:minWidth="0dp" />
+            <EditText android:id="@+id/et_peso_tarjeta" android:textColor="#f3f3f3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:hint="Peso" android:inputType="numberDecimal" android:minWidth="0dp" />
         </LinearLayout>
         <TextView android:id="@+id/tv_rm_tarjeta" android:textColor="#f3f3f3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="20sp" android:textStyle="bold" />
 
@@ -46,6 +50,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/departuremonoregular"
             android:background="@drawable/halloween_action_button"
+            android:minHeight="@dimen/minimum_touch_target"
             android:text="Reordenar ejercicio"
             app:backgroundTint="@null" />
     </LinearLayout>
