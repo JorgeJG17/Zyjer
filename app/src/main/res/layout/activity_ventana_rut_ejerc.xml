@@ -3,239 +3,184 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:background="@drawable/halloween_screen_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ventanasentrenar.ventanaRutEjerc">
-    <!-- deslizar la tabla -->
-<ScrollView
-        android:layout_width="401dp"
-        android:layout_height="581dp"
-        android:background="@drawable/halloween_routines_panel"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.466"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.367">
-    <TableLayout
-        android:id="@+id/tableLayout"
-        android:layout_width="401dp"
-        android:layout_height="581dp"
-        android:background="@drawable/halloween_routines_panel"
-        android:padding="16dp"
-        android:showDividers="middle"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.466"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.367">
+    android:background="@drawable/halloween_screen_background"
+    tools:context=".ventanasentrenar.VentanaRutEjerc">
 
-        <!-- Cabecera de la tabla con los títulos de las columnas -->
-        <TableRow
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
 
-            <TextView
-                android:layout_width="213dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#FFFFFF"
-                android:divider="?android:attr/dividerHorizontal"
-                android:padding="8dp"
-                android:text="Nombre"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="38dp"
+                <TextView
+                    android:id="@+id/textdias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/departuremonoregular"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <EditText
+                    android:id="@+id/nomdia"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/screen_spacing"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/departuremonoregular"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#FFFFFF"
-                android:gravity="center"
-                android:padding="8dp"
-                android:text="Ser"
-                android:textStyle="bold" />
+                android:layout_marginTop="@dimen/screen_spacing"
+                android:fillViewport="true"
+                android:scrollbars="horizontal">
 
-            <TextView
-                android:layout_width="41dp"
+                <TableLayout
+                    android:id="@+id/tableLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/halloween_routines_panel"
+                    android:minWidth="400dp"
+                    android:padding="8dp"
+                    android:showDividers="middle">
+
+                    <TableRow
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:layout_width="208dp"
+                            android:layout_height="wrap_content"
+                            android:background="#FFFFFF"
+                            android:padding="8dp"
+                            android:text="Nombre"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:background="#FFFFFF"
+                            android:gravity="center"
+                            android:padding="8dp"
+                            android:text="Ser"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:background="#FFFFFF"
+                            android:gravity="center"
+                            android:padding="8dp"
+                            android:text="Rep"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:background="#FFFFFF"
+                            android:gravity="center"
+                            android:padding="8dp"
+                            android:text="Kg"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="48dp"
+                            android:layout_height="wrap_content"
+                            android:background="#e35353"
+                            android:gravity="center"
+                            android:padding="8dp"
+                            android:text="RM"
+                            android:textStyle="bold" />
+                    </TableRow>
+                </TableLayout>
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#FFFFFF"
-                android:gravity="center"
-                android:padding="8dp"
-                android:text="Rep"
-                android:textStyle="bold" />
+                android:layout_marginTop="@dimen/screen_spacing"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/halloween_action_button"
+                    android:fontFamily="@font/departuremonoregular"
+                    android:minHeight="@dimen/minimum_touch_target"
+                    android:onClick="onButtonClick"
+                    android:text="Eliminar"
+                    android:textSize="12sp"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/button8"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/halloween_action_button"
+                    android:fontFamily="@font/departuremonoregular"
+                    android:minHeight="@dimen/minimum_touch_target"
+                    android:onClick="onClickAnnadir"
+                    android:text="Añadir"
+                    android:textSize="12sp"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/button6"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/halloween_action_button"
+                    android:fontFamily="@font/departuremonoregular"
+                    android:minHeight="@dimen/minimum_touch_target"
+                    android:onClick="onClickHistoria"
+                    android:text="Historial"
+                    android:textSize="12sp"
+                    app:backgroundTint="@null" />
+            </LinearLayout>
 
             <TextView
-                android:layout_width="38dp"
+                android:id="@+id/textView2"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#FFFFFF"
-                android:gravity="center"
-                android:padding="8dp"
-                android:text="Kg"
-                android:textStyle="bold" />
-
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/departuremonoregular"
+                android:text="Creado por: Jorge Jiménez Garrido"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
 
             <TextView
-                android:layout_width="40dp"
-                android:layout_height="match_parent"
-                android:background="#e35353"
-                android:gravity="center"
-                android:padding="8dp"
-                android:text="RM"
-                android:textStyle="bold" />
-        </TableRow>
-
-
-    </TableLayout>
-</ScrollView>
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="300dp"
-        android:layout_height="20dp"
-        android:fontFamily="@font/departuremonoregular"
-        android:text="Creado por: Jorge Jiménez Garrido"
-        android:textColor="#FFFFFF"
-        android:textColorLink="#000000"
-        android:textSize="13sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.036"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.953" />
-
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/departuremonoregular"
-        android:text="Versión: 2.0Beta"
-        android:textColor="#FFFFFF"
-        android:textColorLink="#000000"
-        android:textSize="13sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.014"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.977" />
-
-    <TextView
-        android:id="@+id/textdias"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/departuremonoregular"
-        android:text=""
-        android:textSize="25sp"
-        android:textColor="#FFFFFF"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.127"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.037" />
-
-    <EditText
-        android:id="@+id/nomdia"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/departuremonoregular"
-        android:text=""
-        android:textColor="#FFFFFF"
-        android:textSize="25sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.677"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.023" />
-
-    <!--<Button
-        android:id="@+id/button6"
-        android:layout_width="121dp"
-        android:layout_height="41dp"
-        android:onClick="onClickHistoria"
-        android:text="Historial"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.982"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.923" />-->
-
-    <Button
-        android:id="@+id/button6"
-        android:layout_width="121dp"
-        android:layout_height="41dp"
-        android:background="@drawable/halloween_action_button"
-        android:fontFamily="@font/departuremonoregular"
-        android:onClick="onClickHistoria"
-        android:text="Historial"
-        android:textSize="12sp"
-        app:backgroundTint="@null"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.982"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.923" />
-    <!--<Button
-        android:id="@+id/button"
-        android:layout_width="121dp"
-        android:layout_height="41dp"
-        android:onClick="onButtonClick"
-        android:text="Eliminar"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.017"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.921" />-->
-
-    <Button
-        android:id="@+id/button"
-        android:layout_width="121dp"
-        android:layout_height="41dp"
-        android:background="@drawable/halloween_action_button"
-        android:fontFamily="@font/departuremonoregular"
-        android:onClick="onButtonClick"
-        android:text="Eliminar"
-        android:textSize="12sp"
-        app:backgroundTint="@null"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.017"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.921" />
-
-    <!--<Button
-        android:id="@+id/button8"
-        android:layout_width="121dp"
-        android:layout_height="41dp"
-        android:onClick="onClickAnnadir"
-        android:text="Añadir"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.921" />-->
-
-    <Button
-        android:id="@+id/button8"
-        android:layout_width="121dp"
-        android:layout_height="41dp"
-        android:background="@drawable/halloween_action_button"
-        android:fontFamily="@font/departuremonoregular"
-        android:onClick="onClickAnnadir"
-        android:text="Añadir"
-        android:textSize="12sp"
-        app:backgroundTint="@null"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.921" />
-
+                android:id="@+id/textView3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/departuremonoregular"
+                android:text="Versión: 2.0Beta"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

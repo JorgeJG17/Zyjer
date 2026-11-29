@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="@dimen/screen_padding">
 
             <TextView
                 android:layout_width="match_parent"
@@ -99,10 +99,11 @@
             <Button
                 android:id="@+id/btSiguienteRut"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:background="@drawable/halloween_action_button"
                 android:fontFamily="@font/departuremonoregular"
+                android:minHeight="@dimen/minimum_touch_target"
                 android:onClick="crearRutClick"
                 android:text="@string/crear_rutina_continuar"
                 android:textSize="17sp"

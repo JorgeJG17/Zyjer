@@ -1,3 +1,9 @@
 <resources>
     <dimen name="fab_margin">200dp</dimen>
+    <dimen name="screen_padding">40dp</dimen>
+    <dimen name="screen_spacing">20dp</dimen>
+    <dimen name="content_max_width">840dp</dimen>
+    <dimen name="minimum_touch_target">56dp</dimen>
+    <dimen name="chart_height">320dp</dimen>
+    <dimen name="exercise_image_height">400dp</dimen>
 </resources>
