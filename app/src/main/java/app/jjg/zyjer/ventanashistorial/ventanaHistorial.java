@@ -32,7 +32,7 @@ import com.github.mikephil.charting.data.LineData;
 import com.github.mikephil.charting.data.LineDataSet;
 import com.github.mikephil.charting.formatter.ValueFormatter;
 
-public class ventanaHistorial extends AppCompatActivity {
+public class VentanaHistorial extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -131,7 +131,7 @@ public class ventanaHistorial extends AppCompatActivity {
     private List<HistorialTL> consultaBD(){
 
         Modelo obj = new Modelo();
-        Cursor resultados = obj.SeleccionarHistorial(ventanaHistorial.this,idEjercicio); //Llamamos al SeleccionarHistorial para hacer la consulta en la db
+        Cursor resultados = obj.seleccionarHistorial(VentanaHistorial.this,idEjercicio); //Llamamos al SeleccionarHistorial para hacer la consulta en la db
 
         List<HistorialTL> h = new ArrayList<>(); //Lista donde vamos almacenar cada objeto HistorialTl es decir cada fila de nuestra futura tabla
 

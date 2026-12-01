@@ -15,27 +15,27 @@ public class CaledarTL {
         this.id = id;
     }
 
-    public String getdia_semana() {
-        return dia_semana;
+    public String getDiaSemana() {
+        return diaSemana;
     }
 
-    public void setdia_semana(String dia_semana) {
-        this.dia_semana = dia_semana;
+    public void setDiaSemana(String diaSemana) {
+        this.diaSemana = diaSemana;
     }
 
-    public String gethora() {
+    public String getHora() {
         return hora;
     }
 
-    public void sethora(String hora) {
+    public void setHora(String hora) {
         this.hora = hora;
     }
 
-    public String getestado() {
+    public String getEstado() {
         return estado;
     }
 
-    public void setestado(String estado) {
+    public void setEstado(String estado) {
         this.estado = estado;
     }
 
@@ -48,7 +48,7 @@ public class CaledarTL {
     }
 
     private String id;
-    private String dia_semana;
+    private String diaSemana;
     private String hora;
     private String estado;
     private String date;

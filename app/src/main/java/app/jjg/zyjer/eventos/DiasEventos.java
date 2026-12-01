@@ -14,9 +14,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.Modelo;
-import app.jjg.zyjer.ventanasentrenar.ventana_dias;
+import app.jjg.zyjer.ventanasentrenar.VentanaDias;
 
-public class dias_Eventos extends AppCompatActivity {
+public class DiasEventos extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,7 +28,7 @@ public class dias_Eventos extends AppCompatActivity {
         idEvento = intent.getIntExtra("idEvento", -1); //IdEvento que viene de la otra pantalla
         tipo = intent.getIntExtra("tipo", -1);
 
-        PintarDiasBT();
+        pintarDiasBT();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -36,7 +36,7 @@ public class dias_Eventos extends AppCompatActivity {
         });
     }
 
-    private void PintarDiasBT(){
+    private void pintarDiasBT(){
 
         consultaDB();
         layoutBotones = findViewById(R.id.layoutBotones);
@@ -52,7 +52,7 @@ public class dias_Eventos extends AppCompatActivity {
                 // Establecer listener para cuando se haga click en el botón LAMBDA
                 boton.setOnClickListener(v -> { //v -> es lo mismo que: public void onClick(View v) { ... }. Sirve porque la interfaz View.OnClickListener solo tiene un metodo abstracto
 
-                    Intent intent = new Intent(this, ejer_eventos.class);
+                    Intent intent = new Intent(this, EjerEventos.class);
                     intent.putExtra("tipo", tipo); //Le enviamos el dia de la rutina a la siguiente pantalla
                     intent.putExtra("idEvento", idEvento);
                     intent.putExtra("dia", (int)v.getTag());
@@ -71,7 +71,7 @@ public class dias_Eventos extends AppCompatActivity {
 
         Modelo obj = new Modelo(); //Nos conectamos a la bd
 
-        Cursor resultados = obj.SeleccionarDiasEV(dias_Eventos.this,idEvento); //Recuperamos los dias para la rutina x de la db
+        Cursor resultados = obj.seleccionarDiasEV(DiasEventos.this,idEvento); //Recuperamos los dias para la rutina x de la db
         resultados.moveToFirst(); //primera fila recupera y unica en esa consulta
         dias = resultados.getInt(0); //Nos devuelve el numero de dias totales de esta rutina
         resultados.close();

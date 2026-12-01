@@ -6,7 +6,7 @@
     android:background="@drawable/halloween_screen_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ventanashistorial.ventanaHistorial">
+    tools:context=".ventanashistorial.VentanaHistorial">
 
     <TableLayout
         android:id="@+id/tableLayout"

@@ -1,5 +1,5 @@
 /*
-Clase ventanaRutinas.java
+Clase VentanaRutinas.java
 Fecha actualiza: 07/10/2026
 Autor: Jorge Jimenez Garrido
 Descripcion: Desde esta pantalla podemos crear nuestras ruitinas
@@ -23,7 +23,7 @@ import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.Modelo;
 import app.jjg.zyjer.database.RutinasTL;
 
-public class ventanaRutinas extends AppCompatActivity {
+public class VentanaRutinas extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) { //Metodod de inicio de la pantalla
@@ -75,14 +75,14 @@ public class ventanaRutinas extends AppCompatActivity {
         rut.setDias(sdias);
         rut.setNombre(nombre);
 
-        int resInsert = obj.InsertaRutina(ventanaRutinas.this,rut);
+        int resInsert = obj.insertaRutina(VentanaRutinas.this,rut);
 
         if(resInsert == 1){ //Nos de vuelve 1 en caso de que se a insertado correctamente
-            Toast.makeText(ventanaRutinas.this, "Ok", Toast.LENGTH_SHORT).show();
-            int id = obj.SeleccionarIdRutina(ventanaRutinas.this,rut); //Obtenemos el id creado por la nueva rutina
+            Toast.makeText(VentanaRutinas.this, "Ok", Toast.LENGTH_SHORT).show();
+            int id = obj.seleccionarIdRutina(VentanaRutinas.this,rut); //Obtenemos el id creado por la nueva rutina
 
 
-            Intent intent = new Intent(this, ventanaEjercicios.class);
+            Intent intent = new Intent(this, VentanaEjercicios.class);
             intent.putExtra("idRutina", id); //Le enviamos el id de la rutina a la siguiente pantalla
             intent.putExtra("sdias", dias);
             startActivity(intent);//Llamamos a la siguiente pantalla
@@ -93,10 +93,10 @@ public class ventanaRutinas extends AppCompatActivity {
             builder.setMessage("Ya tienes una rutina creada con ese nombre. No puedes tener dos rutinas con el mismo nombre!");
             builder.setPositiveButton("OK", null);
             builder.show();
-           //Toast.makeText(ventanaRutinas.this, "Ya tienes una rutina creada cin ese nombre. No puedes tener dos rutinas con el mismo nombre", Toast.LENGTH_SHORT).show();
+           //Toast.makeText(VentanaRutinas.this, "Ya tienes una rutina creada cin ese nombre. No puedes tener dos rutinas con el mismo nombre", Toast.LENGTH_SHORT).show();
 
         } else{ //Ha lanzado un error no controlado
-            Toast.makeText(ventanaRutinas.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Beta.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(VentanaRutinas.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Beta.", Toast.LENGTH_SHORT).show();
         }
     }
 }

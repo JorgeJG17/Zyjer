@@ -32,9 +32,9 @@ import androidx.core.view.WindowInsetsCompat;
 import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.EjerciciosTL;
 import app.jjg.zyjer.database.Modelo;
-import app.jjg.zyjer.ventanashistorial.ventanaBTejer;
+import app.jjg.zyjer.ventanashistorial.VentanaBTejer;
 
-public class ventanaRutEjerc extends AppCompatActivity {
+public class VentanaRutEjerc extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,15 +47,15 @@ public class ventanaRutEjerc extends AppCompatActivity {
         dia = intent.getIntExtra("dia", -1); //Recuperamos el dia de la pantalla anterior
 
         //TASK 6
-        nom_dia = findViewById(R.id.nomdia);
-        nom_dia.setText(ventana_dias.consultarTipDia(ventanaRutEjerc.this,idRutina,dia)); //TASK 6 //Usamos un metodo static de la clase ventana_dias
-        nom_dia.addTextChangedListener(new TextWatcher() { //Le asignamos como escuha un objeto de una clase que hereda de la interface TextWatche a campo Series
+        nomDia = findViewById(R.id.nomdia);
+        nomDia.setText(VentanaDias.consultarTipDia(VentanaRutEjerc.this,idRutina,dia)); //TASK 6 //Usamos un metodo static de la clase VentanaDias
+        nomDia.addTextChangedListener(new TextWatcher() { //Le asignamos como escuha un objeto de una clase que hereda de la interface TextWatche a campo Series
             //La clase es anonima por eso es así
             @Override
             public void afterTextChanged(Editable s) { //A este metodo se le llama cada vez que usuario realiza un cambio en nombre del dia
 
                 Modelo obj = new Modelo();
-                obj.ActualizarNomDia(ventanaRutEjerc.this, idRutina, dia, nom_dia.getText().toString().trim()); //Llamamos para actualizar en bd
+                obj.actualizarNomDia(VentanaRutEjerc.this, idRutina, dia, nomDia.getText().toString().trim()); //Llamamos para actualizar en bd
             }
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {} //Override obligatorio de la interfaz
@@ -66,7 +66,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
         nactDia = findViewById(R.id.textdias);
         nactDia.setText("Día: " + dia);//Pintamos el dia seleccionado
 
-        CargarTabla(idRutina, dia); //Le enviamos al metodo idRutina y dia para que carge en una tabla los ejercicios y datos correspondientes
+        cargarTabla(idRutina, dia); //Le enviamos al metodo idRutina y dia para que carge en una tabla los ejercicios y datos correspondientes
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -76,10 +76,10 @@ public class ventanaRutEjerc extends AppCompatActivity {
     }
 
 
-    private void CargarTabla(int id, int d){ //En este metodo cargamos los datos necesarios en la tabla
+    private void cargarTabla(int id, int d){ //En este metodo cargamos los datos necesarios en la tabla
 
         Modelo obj = new Modelo();
-        Cursor resultados = obj.SeleccionarEjercicos(ventanaRutEjerc.this, id,d); //Recuperamos los ejercicios para la rutina x y el dia y
+        Cursor resultados = obj.seleccionarEjercicos(VentanaRutEjerc.this, id,d); //Recuperamos los ejercicios para la rutina x y el dia y
         tableLayout = findViewById(R.id.tableLayout); //Creamos nuestra tabla
 
         if (resultados != null && resultados.moveToFirst()) { //Vemos que los resultados esten rellenos y empezamos con el primero, sin no hay primero deveulve null
@@ -105,18 +105,18 @@ public class ventanaRutEjerc extends AppCompatActivity {
                     if (modoEliminar) {
                         // Eliminar la fila completa
 
-                        int respuesta = obj.EliminarEjercicio(ventanaRutEjerc.this,textViewNombre.getId(), d);
+                        int respuesta = obj.eliminarEjercicio(VentanaRutEjerc.this,textViewNombre.getId(), d);
 
                         if(respuesta == 1){
-                            Toast.makeText(ventanaRutEjerc.this, "Ok", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(VentanaRutEjerc.this, "Ok", Toast.LENGTH_SHORT).show();
                             recreate(); //recargar la pantalla
                         } else{
-                            new AlertDialog.Builder(ventanaRutEjerc.this)
+                            new AlertDialog.Builder(VentanaRutEjerc.this)
                                     .setTitle("Error")
                                     .setMessage("¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alpha.")
                                     .setPositiveButton("OK", null)
                                     .show();
-                            //Toast.makeText(ventanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
+                            //Toast.makeText(VentanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
                         }
 
                         return true;
@@ -144,7 +144,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
                                                                           //La clase es anonima por eso es así
                     public void afterTextChanged(Editable s) { //A este metodo se le llama cada vez que usuario realiza un cambio en el campo Series
                         ViewGroup row = (ViewGroup) textViewSeries.getParent(); //Recupero toda la fila del campo editado
-                        CambioTexto(s,row);//Y se la enviamos a nuestro metodo para que cambie todo
+                        cambioTexto(s,row);//Y se la enviamos a nuestro metodo para que cambie todo
                     }
                     //Para el campo Seres no veo necesario usar la interfaz runnable y la clase Handler como esta en repes y peso
 
@@ -169,7 +169,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
                         tiempoEspera.removeCallbacks(runnable); // Cancelamos la ejecución anterior (si hay alguna programada)
                         runnable = () -> { //En este lambda no hace falta poner el metodo run porque esta interfaz solo tiene ese metodo entcoes entiende que ese el que esta poniendo
                             ViewGroup row = (ViewGroup) textViewRepes.getParent();
-                            CambioTexto(s, row);
+                            cambioTexto(s, row);
                         };
                         tiempoEspera.postDelayed(runnable, 2000);// Programamos la tarea para que se ejecute dentro de 2000 ms (2 segundos)
                     }
@@ -195,7 +195,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
                         tiempoEspera.removeCallbacks(runnable); // Cancelamos la ejecución anterior (si hay alguna programada)
                         runnable = () -> { //En este lambda no hace falta poner el metodo run porque esta interfaz solo tiene ese metodo entcoes entiende que ese el que esta poniendo
                             ViewGroup row = (ViewGroup) textViewPeso.getParent();
-                            CambioTexto(s, row);
+                            cambioTexto(s, row);
                         };
                         tiempoEspera.postDelayed(runnable, 2000);// Programamos la tarea para que se ejecute dentro de 2000 ms (2 segundos)
                     }
@@ -208,7 +208,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
 
                 //Mostrar la repeticion max
                 EditText textViewRM = new EditText(this);
-                textViewRM.setText(CalculadorDeRM(pesoRutina, repesRutina)); // Mostrar el RM
+                textViewRM.setText(calculadorDeRM(pesoRutina, repesRutina)); // Mostrar el RM
                 textViewRM.setBackgroundResource(R.drawable.border_tablarmm); //Le metemos los colores bordes, especificados en border_tablarmm.xml
                 textViewRM.setPadding(8, 8, 8, 8); //La cantidad de px de la caja
                 textViewRM.setSingleLine(true); //Limita el texto por si llega largo que la celda no se modifique
@@ -274,7 +274,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
                         // añadir en la posición correcta
                         tableLayout.addView(draggedRow, targetIndex);
 
-                        ActualizarOrden();
+                        actualizarOrden();
                         return true;
                 }
                 return true;
@@ -284,15 +284,15 @@ public class ventanaRutEjerc extends AppCompatActivity {
         }
     }
 
-    private void ActualizarDatos( EjerciciosTL eje) {
+    private void actualizarDatos( EjerciciosTL eje) {
 
         Modelo obj = new Modelo(); //Nos conectamos a la bd
 
-        int resultados = obj.ActualizarDatosTabla(ventanaRutEjerc.this,eje,false);
+        int resultados = obj.actualizarDatosTabla(VentanaRutEjerc.this,eje,false);
 
         //Si se ha actualizado correctamente devolvera 1
         if(resultados == 1){
-            Toast.makeText(ventanaRutEjerc.this, "Ok", Toast.LENGTH_SHORT).show();
+            Toast.makeText(VentanaRutEjerc.this, "Ok", Toast.LENGTH_SHORT).show();
             recreate(); //recargar la pantalla
         } else{
             new AlertDialog.Builder(this)
@@ -300,12 +300,12 @@ public class ventanaRutEjerc extends AppCompatActivity {
                     .setMessage("¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alpha.")
                     .setPositiveButton("OK", null)
                     .show();
-            //Toast.makeText(ventanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
+            //Toast.makeText(VentanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
         }
 
     }
 
-    private void CambioTexto(Editable s, ViewGroup row){ //Metodo para realizar las modificaciones de la fila modificada
+    private void cambioTexto(Editable s, ViewGroup row){ //Metodo para realizar las modificaciones de la fila modificada
 
         if(s.toString().trim().length() > 0) { //Entrara cuando la casilla cambiada no este vacia
 
@@ -329,11 +329,11 @@ public class ventanaRutEjerc extends AppCompatActivity {
             eje.setPeso(col4.getText().toString().trim()); // valor de peso
 
             // Llamar a tu método de actualización en la base de datos
-            ActualizarDatos(eje); //Cuando ya tenemos nuestro objeto EjerciciosTl relleno de toda la fila que ha sido modficada se lo enviamos a la db para actualizar
+            actualizarDatos(eje); //Cuando ya tenemos nuestro objeto EjerciciosTl relleno de toda la fila que ha sido modficada se lo enviamos a la db para actualizar
         }
     }
 
-    private  String CalculadorDeRM(double p,int r){ //Metodo para calcular la repe max
+    private  String calculadorDeRM(double p,int r){ //Metodo para calcular la repe max
 
         double rm = p/(1.0278-(0.0278*r)); //Formula de la repr max siendo p peso y r repeticiones
 
@@ -342,7 +342,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
         return rmFormateado;
     }
 
-    private void ActualizarOrden(){
+    private void actualizarOrden(){
 
         Modelo obj = new Modelo(); //Nos conectamos a la bd
 
@@ -352,11 +352,11 @@ public class ventanaRutEjerc extends AppCompatActivity {
             int id = row.getChildAt(0).getId();
 
 
-            int resultados = obj.ActualizarOrdenTabla(ventanaRutEjerc.this,i,id,idRutina,dia);
+            int resultados = obj.actualizarOrdenTabla(VentanaRutEjerc.this,i,id,idRutina,dia);
 
             //Si se ha actualizado correctamente devolvera 1
             if(resultados == 1){
-                Toast.makeText(ventanaRutEjerc.this, "Ok", Toast.LENGTH_SHORT).show();
+                Toast.makeText(VentanaRutEjerc.this, "Ok", Toast.LENGTH_SHORT).show();
                 recreate(); //recargar la pantalla
             } else{
                 new AlertDialog.Builder(this)
@@ -364,7 +364,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
                         .setMessage("¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alpha.")
                         .setPositiveButton("OK", null)
                         .show();
-                //Toast.makeText(ventanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(VentanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -372,7 +372,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
     //Bt historia
     public void onClickHistoria(View view){
 
-        Intent intent = new Intent(this, ventanaBTejer.class);
+        Intent intent = new Intent(this, VentanaBTejer.class);
         intent.putExtra("idRutina", idRutina); //Le enviamos el id de la rutina a la siguiente pantalla
         intent.putExtra("dia", dia);
         startActivity(intent);
@@ -380,7 +380,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
 
     public void onClickAnnadir(View v) {
         // Inflar el layout del diálogo
-        LayoutInflater inflater = LayoutInflater.from(ventanaRutEjerc.this);
+        LayoutInflater inflater = LayoutInflater.from(VentanaRutEjerc.this);
         View dialogView = inflater.inflate(R.layout.activity_emergente, null);
 
         // Referencias a los EditText
@@ -390,7 +390,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
         EditText etPeso = dialogView.findViewById(R.id.etPeso);
 
         // Crear el AlertDialog
-        new AlertDialog.Builder(ventanaRutEjerc.this)
+        new AlertDialog.Builder(VentanaRutEjerc.this)
                 .setTitle("Añadir ejercicio")
                 .setView(dialogView)
                 .setPositiveButton("Guardar", new DialogInterface.OnClickListener() {
@@ -411,18 +411,18 @@ public class ventanaRutEjerc extends AppCompatActivity {
 
                         // Aquí actualizas tu tabla o lista con los datos
                         Modelo obj = new Modelo();
-                        int respuesta = obj.InsertaEjercicios(ventanaRutEjerc.this,ejer);
+                        int respuesta = obj.insertaEjercicios(VentanaRutEjerc.this,ejer);
 
                         if(respuesta == 1){
-                            Toast.makeText(ventanaRutEjerc.this, "Ok", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(VentanaRutEjerc.this, "Ok", Toast.LENGTH_SHORT).show();
                             recreate(); //recargar la pantalla
                         } else{
-                            new AlertDialog.Builder(ventanaRutEjerc.this)
+                            new AlertDialog.Builder(VentanaRutEjerc.this)
                                     .setTitle("Error")
                                     .setMessage("¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alpha.")
                                     .setPositiveButton("OK", null)
                                     .show();
-                            //Toast.makeText(ventanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
+                            //Toast.makeText(VentanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
                         }
                     }
                 })
@@ -458,7 +458,7 @@ public class ventanaRutEjerc extends AppCompatActivity {
     private int idRutina; //idRutina
     private int dia; //dia de entrenamiento
     private TextView nactDia; //TASK 6
-    private EditText nom_dia;
+    private EditText nomDia;
     private boolean modoEliminar = false;
 
     private Handler tiempoEspera = new Handler(); //Lo usamos para hacer el tiempo de espera de 1500 segundos y llamara al run de Runnable

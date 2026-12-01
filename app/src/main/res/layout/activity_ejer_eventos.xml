@@ -6,7 +6,7 @@
     android:background="#292929"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".eventos.ejer_eventos">
+    tools:context=".eventos.EjerEventos">
 
     <TableLayout
         android:id="@+id/tableLayout"

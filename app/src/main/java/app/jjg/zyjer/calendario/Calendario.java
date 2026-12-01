@@ -36,8 +36,8 @@ import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.CaledarTL;
 import app.jjg.zyjer.database.HistorialTL;
 import app.jjg.zyjer.database.Modelo;
-import app.jjg.zyjer.ventanasentrenar.ventana_entrenar;
-import app.jjg.zyjer.ventanashistorial.ventanaHistorial;
+import app.jjg.zyjer.ventanasentrenar.VentanaEntrenar;
+import app.jjg.zyjer.ventanashistorial.VentanaHistorial;
 
 public class Calendario extends AppCompatActivity {
 
@@ -90,7 +90,7 @@ public class Calendario extends AppCompatActivity {
                 //diasEntrenados.add(CalendarDay.from(fecha));
 
                 //comprobamos el estado de cada fecha recuperada, segun el estado de las fechas se guardar en la lista correspondiente
-                switch (Integer.parseInt(datos.getestado())) {
+                switch (Integer.parseInt(datos.getEstado())) {
 
                     case FALTADO:
                         //calendarView.addDecorator(new CalendarioDecorator(Color.parseColor("#F44336"), diasEntrenados));
@@ -131,7 +131,7 @@ public class Calendario extends AppCompatActivity {
             @Override
             public void onDateSelected(@NonNull MaterialCalendarView widget, @NonNull CalendarDay date, boolean selected) {
                 //String.format("%02d/%02d/%04d", date.getDay(), date.getMonth() + 1,date.getYear());
-                f_seleccionada = date.getDate(); //Guardamos la fehca seleccionada por el usuario
+                fSeleccionada = date.getDate(); //Guardamos la fehca seleccionada por el usuario
                 //Toast.makeText(MainActivity.this, "Día seleccionado: " + fechaSeleccionada, Toast.LENGTH_SHORT).show();
 
                 //Vemos si esa fecha se encuntra entre algunas de las lista
@@ -148,7 +148,7 @@ public class Calendario extends AppCompatActivity {
     private List<CaledarTL> consultaBD(){
 
         Modelo obj = new Modelo();
-        Cursor resultados = obj.SeleccionarCalendario(Calendario.this); //Llamamos al SeleccionarCalendario para hacer la consulta en la db
+        Cursor resultados = obj.seleccionarCalendario(Calendario.this); //Llamamos al SeleccionarCalendario para hacer la consulta en la db
 
         List<CaledarTL> c = new ArrayList<>(); //Lista para almacenar objetos de tipo CalendarTl
 
@@ -160,11 +160,11 @@ public class Calendario extends AppCompatActivity {
 
 
                 //un objeto calendartl para almacenar la fecha y su estado, guardarlo en la lista, cada objeto se usara mas tarde
-                CaledarTL calendar_res = new CaledarTL();
-                calendar_res.setDate(date);
-                calendar_res.setestado(Integer.toString(estado));
+                CaledarTL calendarRes = new CaledarTL();
+                calendarRes.setDate(date);
+                calendarRes.setEstado(Integer.toString(estado));
 
-                c.add(calendar_res);
+                c.add(calendarRes);
 
             } while (resultados.moveToNext());  //Paamos al siguiente resultado, si ya no hay mas pues se sale del bucle
         }
@@ -185,7 +185,7 @@ public class Calendario extends AppCompatActivity {
           y que tampoco se encuentra ya en la bd
           Si es del presente y no esta en la bd insertara la fecha en el calendario con el estado PENDIENTE = 2
          */
-        if(f_seleccionada.isBefore(fecha)){
+        if(fSeleccionada.isBefore(fecha)){
 
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle("Fecha no válida");
@@ -203,7 +203,7 @@ public class Calendario extends AppCompatActivity {
         }else{
 
             Modelo obj = new Modelo();
-            int resultados = obj.InsertarCalendario(Calendario.this,f_seleccionada);
+            int resultados = obj.insertarCalendario(Calendario.this,fSeleccionada);
             recreate(); //recargar la pantalla
         }
 
@@ -252,7 +252,7 @@ public class Calendario extends AppCompatActivity {
 
                                 //Si se salta el if signifca que uminimo un dia esta seleccioando, así que podemos insertar en la base de datos
                                 Modelo obj = new Modelo();
-                                int insertados = obj.InsertarEntrenamientosSemanales(this, diasSeleccionados, PENDIENTE);
+                                int insertados = obj.insertarEntrenamientosSemanales(this, diasSeleccionados, PENDIENTE);
                                 //Por el plantemaineto pensado, solo permitimos programar hasta el final del año, una vez finalizado el año se
                                 //puede volver a programar, para no realizar un infinito de insert de golpe
                                 Toast.makeText(this, insertados + " entrenamientos programados hasta el 31 de diciembre.", Toast.LENGTH_LONG).show();
@@ -279,7 +279,7 @@ public class Calendario extends AppCompatActivity {
             builder.setMessage("Esta fecha no contiene un entrenamiento.");
             builder.setPositiveButton("Entendido", null);
             builder.show();
-        } else if (!f_seleccionada.isEqual(fecha)){
+        } else if (!fSeleccionada.isEqual(fecha)){
 
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle("Solo hoy es posible");
@@ -290,7 +290,7 @@ public class Calendario extends AppCompatActivity {
         }else{
 
             Modelo obj = new Modelo();
-            int resultados = obj.MarcarCalendario(Calendario.this,ENTRENADO,fecha);
+            int resultados = obj.marcarCalendario(Calendario.this,ENTRENADO,fecha);
             recreate(); //recargar la pantalla
         }
 
@@ -307,7 +307,7 @@ public class Calendario extends AppCompatActivity {
             builder.setMessage("No puedes borrar entrenamientos que no existen.\n\n");
             builder.setPositiveButton("Aceptar el reto", null);
             builder.show();
-        } else if(f_seleccionada.isBefore(fecha) || f_seleccionada.isEqual(fecha)) {
+        } else if(fSeleccionada.isBefore(fecha) || fSeleccionada.isEqual(fecha)) {
 
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle("Compromiso ZyJer");
@@ -319,11 +319,11 @@ public class Calendario extends AppCompatActivity {
             //Si se va borrar se realizar un control de confirmacion
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle("Confirmación");
-            builder.setMessage("¿Estas seguro de borrar este día de entrenamiento: " + f_seleccionada + "?");
+            builder.setMessage("¿Estas seguro de borrar este día de entrenamiento: " + fSeleccionada + "?");
             builder.setPositiveButton("Sí", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface dialog, int which) {
                     Modelo obj = new Modelo();
-                    int resultados = obj.BorrarCalendario(Calendario.this, f_seleccionada);
+                    int resultados = obj.borrarCalendario(Calendario.this, fSeleccionada);
 
                     //Si se ha eliminado correctamente devolvera 1
                     if (resultados == 1) {
@@ -362,7 +362,7 @@ public class Calendario extends AppCompatActivity {
     public void revisarEntrenamientosCaducados() {
         Modelo obj = new Modelo();
         LocalDate fecha = LocalDate.now();
-        int resultados = obj.MarcarCalendario(Calendario.this,FALTADO,fecha); //Llamamos al SeleccionarCalendario para hacer la consulta en la db
+        int resultados = obj.marcarCalendario(Calendario.this,FALTADO,fecha); //Llamamos al SeleccionarCalendario para hacer la consulta en la db
 
         if (resultados == 1) {
 
@@ -382,7 +382,7 @@ public class Calendario extends AppCompatActivity {
     private Handler tiempoEspera = new Handler(); //Lo usamos para hacer el tiempo de espera de 1500 segundos y llamara al run de Runnable
     private Runnable runnable; //para utilizar su metodo run así parar ese trozo hasta que yo diga
 
-    private LocalDate f_seleccionada = LocalDate.now(); //por defecto la fecha es actial la de hoy
+    private LocalDate fSeleccionada = LocalDate.now(); //por defecto la fecha es actial la de hoy
     private boolean contiene;
 
 }

@@ -14,11 +14,11 @@ import java.util.Arrays;
 
 import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.Modelo;
-import app.jjg.zyjer.ventanasentrenar.ventanaRutEjerc;
-import app.jjg.zyjer.ventanasentrenar.ventana_dias;
+import app.jjg.zyjer.ventanasentrenar.VentanaRutEjerc;
+import app.jjg.zyjer.ventanasentrenar.VentanaDias;
 
 //TASK 5
-public class tipo_Eventos extends AppCompatActivity {
+public class TipoEventos extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +55,7 @@ public class tipo_Eventos extends AppCompatActivity {
                 // Establecer listener para cuando se haga click en el botón LAMBDA
                 boton.setOnClickListener(v -> { //v -> es lo mismo que: public void onClick(View v) { ... }. Sirve porque la interfaz View.OnClickListener solo tiene un metodo abstracto
 
-                    Intent intent = new Intent(this, dias_Eventos.class);
+                    Intent intent = new Intent(this, DiasEventos.class);
                     intent.putExtra("tipo", (int)v.getTag()); //Le enviamos el dia de la rutina a la siguiente pantalla
                     intent.putExtra("idEvento", idEvento);  //Le enviamos el id de la rutina a la siguiente pantalla
                     //intent.putExtra("nomDia", nom_dia); //TASK 6
@@ -74,7 +74,7 @@ public class tipo_Eventos extends AppCompatActivity {
     private void consultaDB(){
 
         Modelo obj = new Modelo();
-        arrayDB = obj.tiposDisponibleEventos(tipo_Eventos.this, idEvento);
+        arrayDB = obj.tiposDisponibleEventos(TipoEventos.this, idEvento);
     }
 
     //CAMPOS DE CLASE

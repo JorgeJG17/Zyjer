@@ -25,9 +25,9 @@ import androidx.core.view.WindowInsetsCompat;
 import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.EjerciciosTL;
 import app.jjg.zyjer.database.Modelo;
-import app.jjg.zyjer.ventanasentrenar.ventanaRutEjerc;
+import app.jjg.zyjer.ventanasentrenar.VentanaRutEjerc;
 
-public class ejer_eventos extends AppCompatActivity {
+public class EjerEventos extends AppCompatActivity {
 
     //TODO Tenemo que ver si podemos crear una clase comun para usar sus metodos, ya que las dos ventanas donde se crean tablas son muy parecidas
     @Override
@@ -48,10 +48,10 @@ public class ejer_eventos extends AppCompatActivity {
         });
     }
 
-    private void CargarTabla(int id, int d, int t) { //En este metodo cargamos los datos necesarios en la tabla
+    private void cargarTabla(int id, int d, int t) { //En este metodo cargamos los datos necesarios en la tabla
 
         Modelo obj = new Modelo();
-        Cursor resultados = obj.SeleccionarEjerciciosEventos(ejer_eventos.this, id, d, t); //Recuperamos los ejercicios para la rutina x y el dia y
+        Cursor resultados = obj.seleccionarEjerciciosEventos(EjerEventos.this, id, d, t); //Recuperamos los ejercicios para la rutina x y el dia y
         tableLayout = findViewById(R.id.tableLayout); //Creamos nuestra tabla
 
         if (resultados != null && resultados.moveToFirst()) { //Vemos que los resultados esten rellenos y empezamos con el primero, sin no hay primero deveulve null
@@ -121,7 +121,7 @@ public class ejer_eventos extends AppCompatActivity {
                         tiempoEspera.removeCallbacks(runnable); // Cancelamos la ejecución anterior (si hay alguna programada)
                         runnable = () -> { //En este lambda no hace falta poner el metodo run porque esta interfaz solo tiene ese metodo entcoes entiende que ese el que esta poniendo
                             ViewGroup row = (ViewGroup) textViewPeso.getParent();
-                            CambioTexto(s, row);
+                            cambioTexto(s, row);
                         };
                         tiempoEspera.postDelayed(runnable, 2000);// Programamos la tarea para que se ejecute dentro de 2000 ms (2 segundos)
                     }
@@ -170,7 +170,7 @@ public class ejer_eventos extends AppCompatActivity {
     }
 
 
-    private void CambioTexto(Editable s, ViewGroup row){ //Metodo para realizar las modificaciones de la fila modificada
+    private void cambioTexto(Editable s, ViewGroup row){ //Metodo para realizar las modificaciones de la fila modificada
 
         if(s.toString().trim().length() > 0) { //Entrara cuando la casilla cambiada no este vacia
 
@@ -194,19 +194,19 @@ public class ejer_eventos extends AppCompatActivity {
             eje.setPeso(col4.getText().toString().trim()); // valor de peso
 
             // Llamar a tu método de actualización en la base de datos
-            ActualizarDatos(eje); //Cuando ya tenemos nuestro objeto EjerciciosTl relleno de toda la fila que ha sido modficada se lo enviamos a la db para actualizar
+            actualizarDatos(eje); //Cuando ya tenemos nuestro objeto EjerciciosTl relleno de toda la fila que ha sido modficada se lo enviamos a la db para actualizar
         }
     }
 
-    private void ActualizarDatos( EjerciciosTL eje) {
+    private void actualizarDatos( EjerciciosTL eje) {
 
         Modelo obj = new Modelo(); //Nos conectamos a la bd
 
-        int resultados = obj.ActualizarDatosTabla(ejer_eventos.this,eje,true);
+        int resultados = obj.actualizarDatosTabla(EjerEventos.this,eje,true);
 
         //Si se ha actualizado correctamente devolvera 1
         if(resultados == 1){
-            Toast.makeText(ejer_eventos.this, "Ok", Toast.LENGTH_SHORT).show();
+            Toast.makeText(EjerEventos.this, "Ok", Toast.LENGTH_SHORT).show();
             recreate(); //recargar la pantalla
         } else{
             new AlertDialog.Builder(this)
@@ -214,7 +214,7 @@ public class ejer_eventos extends AppCompatActivity {
                     .setMessage("¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alpha.")
                     .setPositiveButton("OK", null)
                     .show();
-            //Toast.makeText(ventanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
+            //Toast.makeText(VentanaRutEjerc.this, "¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Alfa.", Toast.LENGTH_SHORT).show();
         }
 
     }

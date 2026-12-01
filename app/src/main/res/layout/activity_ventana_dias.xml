@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/halloween_screen_background"
-    tools:context=".ventanasentrenar.ventana_dias">
+    tools:context=".ventanasentrenar.VentanaDias">
 
     <TextView
         android:id="@+id/textView2"

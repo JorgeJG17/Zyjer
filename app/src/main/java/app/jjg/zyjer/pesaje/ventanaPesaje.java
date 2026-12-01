@@ -1,5 +1,5 @@
 /*
-Clase ventanaPesaje.java
+Clase VentanaPesaje.java
 Fecha actualiza: 28/03/2026
 Autor: Jorge Jimenez Garrido
 Descripcion: Clase de la ventana activity_ventana_pesaje.xml
@@ -46,7 +46,7 @@ import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.Modelo;
 import app.jjg.zyjer.database.PesajeTL;
 
-public class ventanaPesaje extends AppCompatActivity {
+public class VentanaPesaje extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,7 +91,7 @@ public class ventanaPesaje extends AppCompatActivity {
             //Luego seguimos pintando los datios en la tabla con normalidad
             // Crear las celdas para cada fila
             EditText textViewDate = new EditText(this);
-            textViewDate.setText(datos.getDate());  // Mostrar el nombre de la rutina (Las demas explicaciones de los siguiente metodos llamado estan en Peso y RM de la clase ventanaRutEjerc.java)
+            textViewDate.setText(datos.getDate());  // Mostrar el nombre de la rutina (Las demas explicaciones de los siguiente metodos llamado estan en Peso y RM de la clase VentanaRutEjerc.java)
             textViewDate.setBackgroundResource(R.drawable.border_tabla);
             textViewDate.setPadding(8, 8, 8, 8);
             textViewDate.setEnabled(false);       // No editable
@@ -131,7 +131,7 @@ public class ventanaPesaje extends AppCompatActivity {
     private List<PesajeTL> consultaBD(){
 
         Modelo obj = new Modelo();
-        Cursor resultados = obj.SeleccionarPesaje(ventanaPesaje.this); //Llamamos al SeleccionarPesaje para hacer la consulta en la db
+        Cursor resultados = obj.seleccionarPesaje(VentanaPesaje.this); //Llamamos al SeleccionarPesaje para hacer la consulta en la db
 
         List<PesajeTL> h = new ArrayList<>(); //Lista donde vamos almacenar cada objeto PesajeTl es decir cada fila de nuestra futura tabla
 
@@ -272,9 +272,9 @@ public class ventanaPesaje extends AppCompatActivity {
             String peso = etPeso.getText().toString();
             String fecha = cbNoFecha.isChecked() ? "Sin fecha" : etFecha.getText().toString();
 
-            LocalDate fecha_act = LocalDate.now();
+            LocalDate fechaAct = LocalDate.now();
             DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-            String fechaFormateada = fecha_act.format(formato);
+            String fechaFormateada = fechaAct.format(formato);
 
 
             //Toast.makeText(this, "Guardado: " + peso + "kg el " + fecha, Toast.LENGTH_SHORT).show();
@@ -307,7 +307,7 @@ public class ventanaPesaje extends AppCompatActivity {
     //Consulta a la DB para insertar el pesaje en PesajeTL
     private void consultaBDInsertar(PesajeTL dto){
         Modelo obj = new Modelo();
-        int resultados = obj.InsertarPesaje(ventanaPesaje.this,dto); //Llamamos al InsertarPesaje para insertar el pesaje en la db
+        int resultados = obj.insertarPesaje(VentanaPesaje.this,dto); //Llamamos al InsertarPesaje para insertar el pesaje en la db
     }
 
 

@@ -20,10 +20,10 @@ import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.EjerciciosTL;
 import app.jjg.zyjer.database.Modelo;
 import app.jjg.zyjer.database.RutinasTL;
-import app.jjg.zyjer.ventanasentrenar.ventana_dias;
-import app.jjg.zyjer.ventanasentrenar.ventana_entrenar;
+import app.jjg.zyjer.ventanasentrenar.VentanaDias;
+import app.jjg.zyjer.ventanasentrenar.VentanaEntrenar;
 
-public class ventanaBTejer extends AppCompatActivity {
+public class VentanaBTejer extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,7 +35,7 @@ public class ventanaBTejer extends AppCompatActivity {
         idRutina = intent.getIntExtra("idRutina", -1); //recuperadmos el idRutina
         dia = intent.getIntExtra("dia", -1); //recuperamos el dia
 
-        PintarBT();
+        pintarBT();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -45,7 +45,7 @@ public class ventanaBTejer extends AppCompatActivity {
     }
 
 
-    private void PintarBT(){
+    private void pintarBT(){
         layoutBotones = findViewById(R.id.layoutBotones);
 
         // Realiza la consulta a la base de datos y recupera los nombres
@@ -60,7 +60,7 @@ public class ventanaBTejer extends AppCompatActivity {
             // Establecer listener para cuando se haga clic en el botón
             boton.setOnClickListener(v -> {
 
-                    Intent intent = new Intent(this, ventanaHistorial.class);
+                    Intent intent = new Intent(this, VentanaHistorial.class);
                     intent.putExtra("idEjercicio", (int) v.getTag()); //Le enviamos el id de la rutina a la siguiente pantalla
                     startActivity(intent);
 
@@ -79,17 +79,17 @@ public class ventanaBTejer extends AppCompatActivity {
 
         Modelo obj = new Modelo(); //Nos conectamos a la bd
 
-        Cursor resultados = obj.SeleccionarEjercicos(ventanaBTejer.this, idRutina, dia);
+        Cursor resultados = obj.seleccionarEjercicos(VentanaBTejer.this, idRutina, dia);
 
         if (resultados != null && resultados.moveToFirst()) {
             do {
                 // Obtén el nombre y el ID de la rutina desde el cursor
-                int idejercicio = resultados.getInt(0);
+                int idEjercicio = resultados.getInt(0);
                 String nombreEjercicio = resultados.getString(1);
 
 
                 EjerciciosTL ejerciciosct = new EjerciciosTL();
-                ejerciciosct.setId(Integer.toString(idejercicio));
+                ejerciciosct.setId(Integer.toString(idEjercicio));
                 ejerciciosct.setNombre(nombreEjercicio);
 
                 // Crea un objeto Ejercicio y lo agrega a la lista

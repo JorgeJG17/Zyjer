@@ -150,7 +150,7 @@ public final class NotificacionesEntrenamiento {
 
         //Consulta a la base de datos para saber si hay entrenamiento hoy
         Modelo modelo = new Modelo();
-        if (!modelo.HayEntrenamientoEnFecha(context, LocalDate.now())) {
+        if (!modelo.hayEntrenamientoEnFecha(context, LocalDate.now())) {
             return;
         }
 
@@ -177,7 +177,7 @@ public final class NotificacionesEntrenamiento {
         }
 
         Modelo modelo = new Modelo();
-        if (!modelo.HayEntrenamientoPendienteEnFecha(context, LocalDate.now())) {
+        if (!modelo.hayEntrenamientoPendienteEnFecha(context, LocalDate.now())) {
             return;
         }
 

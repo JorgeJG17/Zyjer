@@ -12,8 +12,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import app.jjg.zyjer.ventanascrear.ventanaRutinas;
-import app.jjg.zyjer.ventanasentrenar.ventana_entrenar;
+import app.jjg.zyjer.ventanascrear.VentanaRutinas;
+import app.jjg.zyjer.ventanasentrenar.VentanaEntrenar;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -30,9 +30,9 @@ public class MainActivity extends AppCompatActivity {
         //EdgeToEdge.enable(this); //Esto es para que use la pantalla completa TASK 7 no es necesario por el cambio de pantalla principal
         //AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO); //Que no deje el modo oscuro, asi manetenmos los colores de nuestra app
 
-        //TASK 7 Ponemos como pantalla principal la ventana_entrenar
+        //TASK 7 Ponemos como pantalla principal la VentanaEntrenar
         //setContentView(R.layout.activity_main); // No es necesario inflar el layout si solo vas a redirigir
-        Intent intent = new Intent(this, ventana_entrenar.class);
+        Intent intent = new Intent(this, VentanaEntrenar.class);
         startActivity(intent);
 
         finish(); // Finalizar MainActivity para que no quede en el historial
@@ -48,14 +48,14 @@ public class MainActivity extends AppCompatActivity {
     //Boton de  crear rutinas
     /*public void onButtonClick3(View view){
 
-       Intent intent = new Intent(this, ventanaRutinas.class);
+       Intent intent = new Intent(this, VentanaRutinas.class);
         startActivity(intent);
     }*/
 
     //Boton de entrenar
     /*public void onButtonClick4(View view){
 
-        Intent intent = new Intent(this, ventana_entrenar.class);
+        Intent intent = new Intent(this, VentanaEntrenar.class);
         startActivity(intent);
     }*/
 

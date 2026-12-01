@@ -6,9 +6,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/halloween_screen_background"
-    tools:context=".ventanasentrenar.ventana_entrenar">
+    tools:context=".ventanasentrenar.VentanaEntrenar">
 
-    <!--//TASK 7 Ponemos como pantalla principal la ventana_entrenar
+    <!--//TASK 7 Ponemos como pantalla principal la VentanaEntrenar
         Añadimos los bt de la anterior pantalla principal-->
 
     <TextView

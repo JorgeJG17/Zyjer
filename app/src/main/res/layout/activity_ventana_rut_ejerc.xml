@@ -6,7 +6,7 @@
     android:background="@drawable/halloween_screen_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ventanasentrenar.ventanaRutEjerc">
+    tools:context=".ventanasentrenar.VentanaRutEjerc">
     <!-- deslizar la tabla -->
 <ScrollView
         android:layout_width="401dp"

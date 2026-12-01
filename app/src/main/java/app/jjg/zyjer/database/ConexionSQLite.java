@@ -26,14 +26,14 @@ import java.io.InputStreamReader;
 
 public class ConexionSQLite extends SQLiteOpenHelper {
     //TABLAS
-    final String TBL_USR = "CREATE TABLE tlrutinas (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT UNIQUE, dias INTEGER)"; //tabla de la rutinas
-    final String TBL_EJE = "CREATE TABLE tlejercicios (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT, dia INTEGER NOT NULL, idrutinas INTEGER, series INTEGER, repes INTEGER, peso INTEGER)"; //tablas de los ejercicios
-    final String TBL_HIS = "CREATE TABLE tlhistorial (id INTEGER PRIMARY KEY AUTOINCREMENT, idejercicio INTEGER, repes INTEGER, peso INTEGER, date TEXT)";
-    final String TBL_PESAJE = "CREATE TABLE tlpesaje (id INTEGER PRIMARY KEY AUTOINCREMENT, peso INTEGER, date TEXT)";
-    final String TBL_CALENDAR = "CREATE TABLE tlcalendar (id INTEGER PRIMARY KEY AUTOINCREMENT,date TEXT UNIQUE,estado INTEGER)";
-    final String TBL_NOMBRES_DIAS = "CREATE TABLE tlnombresdias (idrutinas INTEGER NOT NULL, dia INTEGER NOT NULL, nombre TEXT, PRIMARY KEY (idrutinas, dia))";
+    final String tblUsr = "CREATE TABLE tlrutinas (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT UNIQUE, dias INTEGER)"; //tabla de la rutinas
+    final String tblEje = "CREATE TABLE tlejercicios (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT, dia INTEGER NOT NULL, idrutinas INTEGER, series INTEGER, repes INTEGER, peso INTEGER)"; //tablas de los ejercicios
+    final String tblHis = "CREATE TABLE tlhistorial (id INTEGER PRIMARY KEY AUTOINCREMENT, idejercicio INTEGER, repes INTEGER, peso INTEGER, date TEXT)";
+    final String tblPesaje = "CREATE TABLE tlpesaje (id INTEGER PRIMARY KEY AUTOINCREMENT, peso INTEGER, date TEXT)";
+    final String tblCalendar = "CREATE TABLE tlcalendar (id INTEGER PRIMARY KEY AUTOINCREMENT,date TEXT UNIQUE,estado INTEGER)";
+    final String tblNombresDias = "CREATE TABLE tlnombresdias (idrutinas INTEGER NOT NULL, dia INTEGER NOT NULL, nombre TEXT, PRIMARY KEY (idrutinas, dia))";
     // Solo se persiste la ruta privada del archivo, nunca los bytes de la imagen dentro de SQLite.
-    final String TBL_IMAGENES = "CREATE TABLE tlimagenes (idejercicio INTEGER NOT NULL UNIQUE, ruta TEXT NOT NULL UNIQUE, PRIMARY KEY (idejercicio, ruta))";
+    final String tblImagenes = "CREATE TABLE tlimagenes (idejercicio INTEGER NOT NULL UNIQUE, ruta TEXT NOT NULL UNIQUE, PRIMARY KEY (idejercicio, ruta))";
     //final String TBL_MET = "CREATE TABLE tleventos (id INTEGER PRIMARY KEY AUTOINCREMENT, codigo TEXT UNIQUE,nombre TEXT, fechaini TEXT, fechafin TEXT, dias INTEGER, hiper TEXT, perder TEXT, fuerza TEXT, salud TEXT, toni TEXT)";
 
     public ConexionSQLite(@Nullable Context context, @Nullable String name, @Nullable SQLiteDatabase.CursorFactory factory, int version) {
@@ -44,16 +44,16 @@ public class ConexionSQLite extends SQLiteOpenHelper {
     @Override //LLamara al onCreate cuando sea la primera vez que instala la app
     public void onCreate(SQLiteDatabase db) {
 
-        db.execSQL(TBL_USR); //Tabla rutinas
-        db.execSQL(TBL_EJE); //Tabla ejercicios
-        db.execSQL(TBL_HIS); //Tabla Historial
-        db.execSQL(TBL_PESAJE); //Tabla Pesaje
+        db.execSQL(tblUsr); //Tabla rutinas
+        db.execSQL(tblEje); //Tabla ejercicios
+        db.execSQL(tblHis); //Tabla Historial
+        db.execSQL(tblPesaje); //Tabla Pesaje
         db.execSQL("ALTER TABLE tlejercicios ADD COLUMN orden INTEGER"); //Un nuevo campo para la tabla ejecicios
         db.execSQL("ALTER TABLE tlejercicios ADD COLUMN dia_secundario INTEGER"); //Un nuevo campo para la tabla ejecicios
         db.execSQL("ALTER TABLE tlejercicios ADD COLUMN orden_secundario INTEGER"); //Orden propio del ejercicio en su dia secundario
-        db.execSQL(TBL_CALENDAR); //Tabla Calendario
-        db.execSQL(TBL_NOMBRES_DIAS); //Tabla Nombres_Dias
-        db.execSQL(TBL_IMAGENES); //Tabla de imagenes de ejercicios
+        db.execSQL(tblCalendar); //Tabla Calendario
+        db.execSQL(tblNombresDias); //Tabla Nombres_Dias
+        db.execSQL(tblImagenes); //Tabla de imagenes de ejercicios
     }
 
     @Override //Llamara a onUpgrade si detesta que la version nueva es mayor que la version de la bases de datos del dipositivo
@@ -61,7 +61,7 @@ public class ConexionSQLite extends SQLiteOpenHelper {
 
         if(oldVersion < 2 && newVersion >= 2){ //Actualizar si la bbdd esta en una version inferior a 2
 
-            db.execSQL(TBL_HIS); //Tabla Historial
+            db.execSQL(tblHis); //Tabla Historial
         }
         /*if (oldVersion < 8 && newVersion >= 8){ //Actualizar la db con la version 3
             //TASK 6
@@ -94,15 +94,15 @@ public class ConexionSQLite extends SQLiteOpenHelper {
         }*/
 
         if (oldVersion < 9 && newVersion >= 9){ //Actualizar si la bbdd esta en una version inferior a 9
-            db.execSQL(TBL_PESAJE); //Tabla Pesaje
+            db.execSQL(tblPesaje); //Tabla Pesaje
         }
 
         if(oldVersion < 10 && newVersion >= 10){ //Actualizar si la bbdd esta en una version inferior a 10
-            db.execSQL(TBL_CALENDAR); //Tabla Calendar
+            db.execSQL(tblCalendar); //Tabla Calendar
         }
 
         if(oldVersion < 11 && newVersion >= 11){
-            db.execSQL(TBL_IMAGENES);
+            db.execSQL(tblImagenes);
         }
 
         // Solo la versión 11 creó tlimagenes con BLOB. Versiones anteriores ya reciben la tabla nueva.
@@ -112,7 +112,7 @@ public class ConexionSQLite extends SQLiteOpenHelper {
     }
 
     //Metodo para ejecutar un script sql que esta guardado en assets
-    private void EjecutarScript(SQLiteDatabase db, Context context, String assetFileName){
+    private void ejecutarScript(SQLiteDatabase db, Context context, String assetFileName){
         try {
             //El context lo necesitamos para accedera al empaquetado de la app, es como un carnet de identidad
             //Sin el context no podemos acceder a la carpeta Assets

@@ -16,12 +16,12 @@ public class HistorialTL {
         this.id = id;
     }
 
-    public String getIdejercicio() {
-        return idejercicio;
+    public String getIdEjercicio() {
+        return idEjercicio;
     }
 
-    public void setIdejercicio(String idejercicio) {
-        this.idejercicio = idejercicio;
+    public void setIdEjercicio(String idEjercicio) {
+        this.idEjercicio = idEjercicio;
     }
 
     public String getPeso() {
@@ -49,7 +49,7 @@ public class HistorialTL {
     }
 
     private String id;
-    private String idejercicio;
+    private String idEjercicio;
     private String peso;
     private String repes;
     private String date;

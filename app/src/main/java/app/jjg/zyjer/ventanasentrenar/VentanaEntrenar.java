@@ -1,5 +1,5 @@
 /*
-Clase ventana_entrenar.java
+Clase VentanaEntrenar.java
 Fecha actualiza: 30/09/2026
 Autor: Jorge Jimenez Garrido
 Descripcion: Es la pantalla principal de la app, donde podemos nuetras rutiinas y acceder a mas pantallas.
@@ -28,16 +28,16 @@ import app.jjg.zyjer.R;
 import app.jjg.zyjer.calendario.Calendario;
 import app.jjg.zyjer.database.Modelo;
 import app.jjg.zyjer.database.RutinasTL;
-//import app.jjg.zyjer.eventos.ventanaEventos;
+//import app.jjg.zyjer.eventos.VentanaEventos;
 import app.jjg.zyjer.notificaciones.NotificacionesEntrenamiento;
-import app.jjg.zyjer.pesaje.ventanaPesaje;
-import app.jjg.zyjer.ventanaAjuste;
-import app.jjg.zyjer.ventanascrear.ventanaRutinas;
+import app.jjg.zyjer.pesaje.VentanaPesaje;
+import app.jjg.zyjer.VentanaAjuste;
+import app.jjg.zyjer.ventanascrear.VentanaRutinas;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ventana_entrenar extends AppCompatActivity {
+public class VentanaEntrenar extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,7 +47,7 @@ public class ventana_entrenar extends AppCompatActivity {
         setContentView(R.layout.activity_ventana_entrenar);
         //Inicia los recordatorios diarios al entrar en la pantalla principal de la aplicacion.
         NotificacionesEntrenamiento.preparar(this);
-        PintarBT();
+        pintarBT();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -66,7 +66,7 @@ public class ventana_entrenar extends AppCompatActivity {
         }
     }
 
-    private void PintarBT(){
+    private void pintarBT(){
         layoutBotones = findViewById(R.id.layoutBotones);
 
         // Realiza la consulta a la base de datos y recupera los nombres
@@ -83,7 +83,7 @@ public class ventana_entrenar extends AppCompatActivity {
 
                 if(btborrar == false) {
 
-                    Intent intent = new Intent(this, ventana_dias.class);
+                    Intent intent = new Intent(this, VentanaDias.class);
                     intent.putExtra("idRutina", (int) v.getTag()); //Le enviamos el id de la rutina a la siguiente pantalla
                     startActivity(intent);
                     // Aquí puedes utilizar el ID de la rutina
@@ -97,11 +97,11 @@ public class ventana_entrenar extends AppCompatActivity {
                     builder.setPositiveButton("Sí", new DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface dialog, int which) {
                             Modelo obj = new Modelo();
-                            int resultados = obj.EliminarRutina(ventana_entrenar.this, (int) v.getTag());
+                            int resultados = obj.eliminarRutina(VentanaEntrenar.this, (int) v.getTag());
 
                             //Si se ha eliminado correctamente devolvera 1
                             if(resultados == 1){
-                                AlertDialog.Builder builder = new AlertDialog.Builder(ventana_entrenar.this);
+                                AlertDialog.Builder builder = new AlertDialog.Builder(VentanaEntrenar.this);
                                 builder.setTitle("Modo Borrar Desactivado");
                                 builder.setMessage("La rutina se ha eliminado correctamente. El modo Borrar ha sido desactivado.");
                                 builder.setPositiveButton("OK", null);
@@ -114,7 +114,7 @@ public class ventana_entrenar extends AppCompatActivity {
                                 tiempoEspera.postDelayed(runnable, 1500);// Programamos la tarea para que se ejecute dentro de 1500 ms (1.5 segundo)
 
                             } else{
-                                new AlertDialog.Builder(ventana_entrenar.this)
+                                new AlertDialog.Builder(VentanaEntrenar.this)
                                         .setTitle("Error")
                                         .setMessage("¡Ups! Algo salió mal. Por favor, infórmaselo al desarrollador. Recuerda que esta es una versión Beta.")
                                         .setPositiveButton("OK", null)
@@ -141,7 +141,7 @@ public class ventana_entrenar extends AppCompatActivity {
 
         Modelo obj = new Modelo(); //Nos conectamos a la bd
 
-        Cursor resultados = obj.SeleccionarRutinas(ventana_entrenar.this);
+        Cursor resultados = obj.seleccionarRutinas(VentanaEntrenar.this);
 
         if (resultados != null && resultados.moveToFirst()) {
             do {
@@ -193,14 +193,14 @@ public class ventana_entrenar extends AppCompatActivity {
     //Boton de  crear rutinas //TASK 7 hemos pasado la pantalla principal a la secundaria
     public void onButtonClick3(View view){
 
-        Intent intent = new Intent(this, ventanaRutinas.class);
+        Intent intent = new Intent(this, VentanaRutinas.class);
         startActivity(intent);
     }
 
     //TASK 15 metodo del nuevo bt de ajuste
     public void onAjuste(View view){
 
-        Intent intent = new Intent(this, ventanaAjuste.class);
+        Intent intent = new Intent(this, VentanaAjuste.class);
         startActivity(intent);
     }
     //TASK 5
@@ -216,7 +216,7 @@ public class ventana_entrenar extends AppCompatActivity {
         builder.show();
 
 
-        //Intent intent = new Intent(this, ventanaEventos.class);
+        //Intent intent = new Intent(this, VentanaEventos.class);
         //startActivity(intent);
 
     }*/
@@ -224,7 +224,7 @@ public class ventana_entrenar extends AppCompatActivity {
     //Boton del Pesaje
     public void onPesaje(View view){
 
-        Intent intent = new Intent(this, ventanaPesaje.class);
+        Intent intent = new Intent(this, VentanaPesaje.class);
         startActivity(intent);
     }
 

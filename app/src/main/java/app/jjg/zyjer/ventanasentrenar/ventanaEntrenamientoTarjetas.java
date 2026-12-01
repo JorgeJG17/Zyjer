@@ -1,8 +1,8 @@
 /*
-Clase ventanaEntrenamientoTarjetas.java
+Clase VentanaEntrenamientoTarjetas.java
 Fecha actualiza: 07/10/2026
 Autor: Jorge Jimenez Garrido
-Descripcion: Nueva ventana de entrenamiento basada en tarjetas. Recibe los mismos extras que ventanaRutEjerc: idRutina y dia.
+Descripcion: Nueva ventana de entrenamiento basada en tarjetas. Recibe los mismos extras que VentanaRutEjerc: idRutina y dia.
 */
 package app.jjg.zyjer.ventanasentrenar;
 
@@ -47,9 +47,9 @@ import java.util.Locale;
 import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.EjerciciosTL;
 import app.jjg.zyjer.database.Modelo;
-import app.jjg.zyjer.ventanashistorial.ventanaBTejer;
+import app.jjg.zyjer.ventanashistorial.VentanaBTejer;
 
-public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
+public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,7 +70,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
         //Tambien muestra el número de dia y guarda el nombre personalizado del dia
         ((TextView) findViewById(R.id.tv_dia_entrenamiento)).setText("Día: " + dia);
         EditText nombreDia = findViewById(R.id.tv_nombre_dia_entrenamiento);
-        nombreDia.setText(ventana_dias.consultarTipDia(this, idRutina, dia)); //Usamos un metodo static de la clase ventana_dias
+        nombreDia.setText(VentanaDias.consultarTipDia(this, idRutina, dia)); //Usamos un metodo static de la clase VentanaDias
 
         nombreDia.addTextChangedListener(new TextWatcher() {  //Le asignamos como escuha un objeto de una clase que hereda de la interface TextWatche a campo Series
             //La clase es anonima por eso es así
@@ -79,7 +79,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable s) { //A este metodo se le llama cada vez que usuario realiza un cambio en nombre del dia
-                modelo.ActualizarNomDia(ventanaEntrenamientoTarjetas.this, idRutina, dia,
+                modelo.actualizarNomDia(VentanaEntrenamientoTarjetas.this, idRutina, dia,
                         s.toString().trim()); //Llamamos para actualizar en bd
             }
         });
@@ -139,7 +139,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
 
     //En este metodo cargamos los datos necesarios
     private void cargarEjercicios() {
-        Cursor resultados = modelo.SeleccionarEjercicos(this, idRutina, dia); //Recuperamos los ejercicios para la rutina x y el dia y
+        Cursor resultados = modelo.seleccionarEjercicos(this, idRutina, dia); //Recuperamos los ejercicios para la rutina x y el dia y
         if (resultados != null) {
             while (resultados.moveToNext()) { //Alamecanmos todos los datosd e cada ejercicio en un objecto de tipo EjercicioTarjeta
                 EjercicioTarjeta ejercicio = new EjercicioTarjeta();
@@ -148,7 +148,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
                 ejercicio.series = String.valueOf(resultados.getInt(2)); //series
                 ejercicio.repes = String.valueOf(resultados.getInt(3)); //repes
                 ejercicio.peso = String.valueOf(resultados.getDouble(4)); //peso
-                ejercicio.rutaImagen = modelo.SeleccionarRutaImagenEjercicio(this, ejercicio.id); //ruta de la imagen sacada de la bd
+                ejercicio.rutaImagen = modelo.seleccionarRutaImagenEjercicio(this, ejercicio.id); //ruta de la imagen sacada de la bd
                 ejercicios.add(ejercicio); //Gurdamos cada objeto en una lista de tipo EjercicioTarjeta
             }
             resultados.close();
@@ -176,7 +176,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
         datos.setPeso(ejercicio.peso);
 
         //LLamamos a la base datos, si algo sale mal sacar ese mensaje
-        if (modelo.ActualizarDatosTabla(this, datos, false) != 1) {
+        if (modelo.actualizarDatosTabla(this, datos, false) != 1) {
             Toast.makeText(this, "No se pudieron guardar los cambios", Toast.LENGTH_SHORT).show();
         }
     }
@@ -229,7 +229,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
         //actualiza el orden de todos los ejercicios, al mover uno, todos cambian
         for (int i = 0; i < ejercicios.size(); i++) {
             //llamada a la base de datos
-            if (modelo.ActualizarOrdenTabla(this, i + 1, ejercicios.get(i).id, idRutina, dia) != 1) {
+            if (modelo.actualizarOrdenTabla(this, i + 1, ejercicios.get(i).id, idRutina, dia) != 1) {
                 Toast.makeText(this, "No se pudo guardar el orden", Toast.LENGTH_SHORT).show();
                 cargarDeNuevo(); //cargamos de nuevo
                 return;
@@ -255,7 +255,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
                 .setMessage("Se quitará \"" + ejercicio.nombre + "\" del día " + dia + ". Si está en otro día, se conservarán sus datos e imagen.")
                 .setPositiveButton("Eliminar", (dialog, which) -> {
                     //llamamos a la bd
-                    if (modelo.EliminarEjercicio(this, ejercicio.id, dia) == 1) {
+                    if (modelo.eliminarEjercicio(this, ejercicio.id, dia) == 1) {
                         ejercicios.remove(posicion);//borramos esa posicion de la lista
                         adapter.notifyDataSetChanged(); //Le decimos al adaptador que las tarjetas han cambiado para que las vuelva a pintar
 
@@ -271,7 +271,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
 
     //Bt historial
     private void abrirHistorial() {
-        Intent intent = new Intent(this, ventanaBTejer.class);
+        Intent intent = new Intent(this, VentanaBTejer.class);
         intent.putExtra("idRutina", idRutina);
         intent.putExtra("dia", dia);
         startActivity(intent);
@@ -295,7 +295,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
                     nuevo.setRepes(repes.getText().toString().trim());
                     nuevo.setPeso(peso.getText().toString().trim());
                     //Comprobamos que se ha insertado correctamente en la bd, si no, mostramos un mensaje
-                    if (modelo.InsertaEjercicios(this, nuevo) == 1) cargarDeNuevo();
+                    if (modelo.insertaEjercicios(this, nuevo) == 1) cargarDeNuevo();
                     else Toast.makeText(this, "Revisa los datos del ejercicio", Toast.LENGTH_SHORT).show();
                 }).setNegativeButton("Cancelar", null).show();
     }
@@ -303,7 +303,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
     private void mostrarDialogoCopiar() {
         List<Integer> ids = new ArrayList<>();
         List<String> opciones = new ArrayList<>();
-        try (Cursor anteriores = modelo.SeleccionarEjerciciosAnteriores(this, idRutina, dia)) {
+        try (Cursor anteriores = modelo.seleccionarEjerciciosAnteriores(this, idRutina, dia)) {
             while (anteriores.moveToNext()) {
                 ids.add(anteriores.getInt(0));
                 opciones.add("Día " + anteriores.getInt(2) + " · " + anteriores.getString(1));
@@ -317,7 +317,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
         }
         new AlertDialog.Builder(this).setTitle("Añadir ejercicio anterior")
                 .setItems(opciones.toArray(new String[0]), (dialogo, indice) -> {
-                    int resultado = modelo.CompartirEjercicio(this, idRutina, ids.get(indice), dia);
+                    int resultado = modelo.compartirEjercicio(this, idRutina, ids.get(indice), dia);
                     if (resultado == 1) cargarDeNuevo();
                     else Toast.makeText(this, "No se pudo añadir el ejercicio", Toast.LENGTH_SHORT).show();
                 }).setNegativeButton("Cancelar", null).show();
@@ -338,7 +338,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
             */
 
             //Aqui se guarda en SQLite unicamente la ruta absoluta
-            if (modelo.GuardarRutaImagenEjercicio(this, ejercicioPendienteImagen,
+            if (modelo.guardarRutaImagenEjercicio(this, ejercicioPendienteImagen,
                     archivo.archivo.getAbsolutePath()) == 1) {
 
                 /*
@@ -375,7 +375,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
                 .setTitle("Borrar imagen")
                 .setMessage("Se eliminará la imagen asociada a \"" + ejercicio.nombre + "\".")
                 .setPositiveButton("Borrar", (dialog, which) -> {
-                    if (modelo.EliminarImagenEjercicio(this, ejercicio.id) == 1) {
+                    if (modelo.eliminarImagenEjercicio(this, ejercicio.id) == 1) {
                         ejercicio.rutaImagen = null;
                         adapter.notifyDataSetChanged();
                         Toast.makeText(this, "Imagen eliminada", Toast.LENGTH_SHORT).show();
@@ -626,7 +626,7 @@ public class ventanaEntrenamientoTarjetas extends AppCompatActivity {
 
 
 //Flujo de clase resumen:
-//SQLite > Activity: ventanaEntrenamientoTarjetas > TarjetasAdapter > ViewPager2 + tarjetas XML > Usuario
+//SQLite > Activity: VentanaEntrenamientoTarjetas > TarjetasAdapter > ViewPager2 + tarjetas XML > Usuario
 
 /*
 Al abrir una pantalla

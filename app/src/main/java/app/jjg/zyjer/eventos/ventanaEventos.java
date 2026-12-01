@@ -14,7 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.Modelo;
 
-public class ventanaEventos extends AppCompatActivity {
+public class VentanaEventos extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,11 +41,11 @@ public class ventanaEventos extends AppCompatActivity {
         builder.setPositiveButton("OK", null);
         builder.show();*/
         int id;
-        Intent intent = new Intent(this, tipo_Eventos.class);
+        Intent intent = new Intent(this, TipoEventos.class);
 
         if(view.getId() == R.id.evento1){
             System.out.println("Evento1");
-            id = ConsultaBD(1);
+            id = consultaBD(1);
 
             intent.putExtra("idEvento", id);
 
@@ -54,7 +54,7 @@ public class ventanaEventos extends AppCompatActivity {
         }
         else if(view.getId() == R.id.evento2){
             System.out.println("Evento2");
-            id = ConsultaBD(2);
+            id = consultaBD(2);
 
             intent.putExtra("idEvento", id);
 
@@ -63,7 +63,7 @@ public class ventanaEventos extends AppCompatActivity {
         }
         else if(view.getId() == R.id.evento3){
             System.out.println("Evento3");
-            id = ConsultaBD(3);
+            id = consultaBD(3);
 
             intent.putExtra("idEvento", id);
 
@@ -73,20 +73,20 @@ public class ventanaEventos extends AppCompatActivity {
 
     }
 
-    public int ConsultaBD(int valor){
+    public int consultaBD(int valor){
         Modelo obj = new Modelo();
         int id = -1;
 
         switch(valor){
 
             case 1:
-                id = obj.SeleccionaridEvento(ventanaEventos.this,codigo_even_1);
+                id = obj.seleccionarIdEvento(VentanaEventos.this,CODIGO_EVEN_1);
                 break;
             case 2:
-                id = obj.SeleccionaridEvento(ventanaEventos.this,codigo_even_2);
+                id = obj.seleccionarIdEvento(VentanaEventos.this,CODIGO_EVEN_2);
                 break;
             case 3:
-                id = obj.SeleccionaridEvento(ventanaEventos.this,codigo_even_3);
+                id = obj.seleccionarIdEvento(VentanaEventos.this,CODIGO_EVEN_3);
                 break;
         }
 
@@ -94,7 +94,7 @@ public class ventanaEventos extends AppCompatActivity {
     }
 
     //CAMPOS DE CLASE
-    private static final String codigo_even_1 ="ELORG1";
-    private static final String codigo_even_2 ="";
-    private static final String codigo_even_3 ="";
+    private static final String CODIGO_EVEN_1 ="ELORG1";
+    private static final String CODIGO_EVEN_2 ="";
+    private static final String CODIGO_EVEN_3 ="";
 }

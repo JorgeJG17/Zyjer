@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.Modelo;
 
-public class ventana_dias extends AppCompatActivity {
+public class VentanaDias extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,7 +26,7 @@ public class ventana_dias extends AppCompatActivity {
 
         Intent intent = getIntent();
         idRutina = intent.getIntExtra("idRutina", -1); //Idrutina que viene de la otra pantalla
-        PintarBT(); //Metodo para pintar los botones de los dias que tiene la rutina
+        pintarBT(); //Metodo para pintar los botones de los dias que tiene la rutina
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -35,7 +35,7 @@ public class ventana_dias extends AppCompatActivity {
         });
     }
 
-    private void PintarBT(){
+    private void pintarBT(){
         layoutBotones = findViewById(R.id.layoutBotones);
 
         // Realiza la consulta a la base de datos y recupera los dias de la rutina previamente seleccionada
@@ -44,15 +44,15 @@ public class ventana_dias extends AppCompatActivity {
         // Crea un botón para cada dia recuperado
         for(int i = 1; i<=dias; i++){
             Button boton = new Button(this);
-            String nom_dia = consultarTipDia(ventana_dias.this,idRutina,i); //TASK 6
-            boton.setText("Día "+ i + " " + nom_dia); //Mpodificacion en la TASK 6
+            String nomDia = consultarTipDia(VentanaDias.this,idRutina,i); //TASK 6
+            boton.setText("Día "+ i + " " + nomDia); //Mpodificacion en la TASK 6
             boton.setTag(i);
 
             // Establecer listener para cuando se haga click en el botón
             boton.setOnClickListener(v -> {
 
-                //Intent intent = new Intent(this, ventanaRutEjerc.class); //venatana Tabla
-                Intent intent = new Intent(this, ventanaEntrenamientoTarjetas.class); //Ventana Tarjetas
+                //Intent intent = new Intent(this, VentanaRutEjerc.class); //venatana Tabla
+                Intent intent = new Intent(this, VentanaEntrenamientoTarjetas.class); //Ventana Tarjetas
                 intent.putExtra("dia", (int)v.getTag()); //Le enviamos el dia de la rutina a la siguiente pantalla
                 intent.putExtra("idRutina", idRutina);  //Le enviamos el id de la rutina a la siguiente pantalla
                 //intent.putExtra("nomDia", nom_dia); //TASK 6
@@ -70,7 +70,7 @@ public class ventana_dias extends AppCompatActivity {
 
         Modelo obj = new Modelo(); //Nos conectamos a la bd
 
-        Cursor resultados = obj.SeleccionarDias(ventana_dias.this,idRutina); //Recuperamos los dias para la rutina x de la db
+        Cursor resultados = obj.seleccionarDias(VentanaDias.this,idRutina); //Recuperamos los dias para la rutina x de la db
         resultados.moveToFirst(); //primera fila recupera y unica en esat consulta
         dias = resultados.getInt(0); //Nos devuelve el numero de dias totales de esta rutina
         resultados.close();
@@ -81,12 +81,12 @@ public class ventana_dias extends AppCompatActivity {
     //TASK 6
     //Este metodop es publico y statico para usarlo fuera de esta clase
     //Lo usamos para consultar el nombre del dia selecionado
-    public static String consultarTipDia(Context cont,int idRutina_n, int d){
+    public static String consultarTipDia(Context cont,int idRutinaN, int d){
 
         Modelo obj = new Modelo(); //Nos conectamos a la bd
-        String nom_dia = obj.SeleccionarTipDia(cont,idRutina_n,d);
+        String nomDia = obj.seleccionarTipDia(cont,idRutinaN,d);
 
-        return nom_dia;
+        return nomDia;
     }
 
 

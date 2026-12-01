@@ -20,7 +20,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 
-public class ventanaAjuste extends AppCompatActivity {
+public class VentanaAjuste extends AppCompatActivity {
     //Ventana creada por la TASK 7
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,10 +65,10 @@ public class ventanaAjuste extends AppCompatActivity {
 
     }
 
-    public void onbd(View view){
-        BD(ventanaAjuste.this);
+    public void onBd(View view){
+        bd(VentanaAjuste.this);
     }
-    public void BD(Context context) {
+    public void bd(Context context) {
         try {
             // Origen: la base de datos interna
             File dbFile = context.getDatabasePath("dbgym");

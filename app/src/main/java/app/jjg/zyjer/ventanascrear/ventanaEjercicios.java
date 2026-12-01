@@ -1,5 +1,5 @@
 /*
-Clase ventanaEjercicios.java
+Clase VentanaEjercicios.java
 Fecha actualiza: 07/10/2026
 Autor: Jorge Jimenez Garrido
 Descripcion: Desde esta pantalla podemos crear nuestros ejercicios de la rutina creada
@@ -33,9 +33,9 @@ import java.util.List;
 import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.EjerciciosTL;
 import app.jjg.zyjer.database.Modelo;
-import app.jjg.zyjer.ventanasentrenar.ventana_entrenar;
+import app.jjg.zyjer.ventanasentrenar.VentanaEntrenar;
 
-public class ventanaEjercicios extends AppCompatActivity {
+public class VentanaEjercicios extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,12 +72,12 @@ public class ventanaEjercicios extends AppCompatActivity {
     }
 
     //metodo del bt para añadir un ejercicio
-    public void new_fila_click(View view) {
+    public void newFilaClick(View view) {
         nuevaFila();
     }
 
     //metodo del bt para borrar un ejercicio
-    public void clear_fila_click(View view) {
+    public void clearFilaClick(View view) {
         for (int i = tabla.getChildCount() - 1; i > 0; i--) {
             TableRow fila = (TableRow) tabla.getChildAt(i);
             if (fila.getTag() == null) {
@@ -103,7 +103,7 @@ public class ventanaEjercicios extends AppCompatActivity {
         new AlertDialog.Builder(this).setTitle("Copiar un día anterior")
                 .setItems(opciones, (dialogo, indice) -> {
                     //llamamos a CompartirDia
-                    int resultado = modelo.CompartirDia(this, idRutina, indice + 1, diaActual);
+                    int resultado = modelo.compartirDia(this, idRutina, indice + 1, diaActual);
 
                     //Segun el resultado tenemos varios errores controlados
                     if (resultado == 1) {
@@ -130,7 +130,7 @@ public class ventanaEjercicios extends AppCompatActivity {
         List<String> opciones = new ArrayList<>();
 
         //Sacamos ejercicicios anteriores de los dias ya creados, demomento solo podemos tener un mismo ejercicio en un maximo de dos dias
-        try (Cursor anteriores = modelo.SeleccionarEjerciciosAnteriores(this, idRutina, diaActual)) {
+        try (Cursor anteriores = modelo.seleccionarEjerciciosAnteriores(this, idRutina, diaActual)) {
             while (anteriores.moveToNext()) {
                 ids.add(anteriores.getInt(0));
                 opciones.add("Día " + anteriores.getInt(2) + " · " + anteriores.getString(1));
@@ -143,7 +143,7 @@ public class ventanaEjercicios extends AppCompatActivity {
         //Mostramos el alert con las opciones
         new AlertDialog.Builder(this).setTitle("Copiar ejercicio")
                 .setItems(opciones.toArray(new String[0]), (dialogo, indice) -> {
-                    int resultado = modelo.CompartirEjercicio(this, idRutina, ids.get(indice), diaActual);
+                    int resultado = modelo.compartirEjercicio(this, idRutina, ids.get(indice), diaActual);
                     if (resultado == 1) cargarCompartidos(); //llamamos para cargar la tabla nueva
                     else if (resultado == 2) aviso("Ese ejercicio ya está en este día.");
                     else aviso("No se pudo compartir el ejercicio.");
@@ -159,7 +159,7 @@ public class ventanaEjercicios extends AppCompatActivity {
 
         //Consultamos los ejercicios de la rutina, porque en algunos que ya estan insertados, se ha puesto dia secundario al compartir
         //dia_secundario = actual
-        try (Cursor ejercicios = modelo.SeleccionarEjercicos(this, idRutina, diaActual)) {
+        try (Cursor ejercicios = modelo.seleccionarEjercicos(this, idRutina, diaActual)) {
             while (ejercicios.moveToNext()) {
                 TableRow fila = new TableRow(this);
                 fila.setTag(FILA_COMPARTIDA); //Rellenamos el tag para saber despues que ejercico es compartido y cual nuevo, porque los compartidos no se insertan
@@ -225,14 +225,14 @@ public class ventanaEjercicios extends AppCompatActivity {
             ejercicio.setRepes(((EditText) fila.getChildAt(2)).getText().toString().trim());
             ejercicio.setPeso(((EditText) fila.getChildAt(3)).getText().toString().trim());
             //Insertamos los ejercicios en la bd
-            if (modelo.InsertaEjercicios(this, ejercicio) != 1) {
+            if (modelo.insertaEjercicios(this, ejercicio) != 1) {
                 aviso("No se pudo guardar un ejercicio. Revisa la tabla e inténtalo de nuevo.");
                 return;
             }
             fila.setTag(FILA_GUARDADA);
         }
         if (diaActual == totalDias) {
-            startActivity(new Intent(this, ventana_entrenar.class));
+            startActivity(new Intent(this, VentanaEntrenar.class));
             finish();
         } else {
             diaActual++;

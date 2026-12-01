@@ -144,7 +144,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/halloween_action_button"
                 android:fontFamily="@font/departuremonoregular"
-                android:onClick="new_fila_click"
+                android:onClick="newFilaClick"
                 android:text="+ ejercicio"
                 android:textSize="12sp"
                 app:backgroundTint="@null" />
@@ -155,7 +155,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/halloween_action_button"
                 android:fontFamily="@font/departuremonoregular"
-                android:onClick="clear_fila_click"
+                android:onClick="clearFilaClick"
                 android:text="- ejercicio"
                 android:textSize="12sp"
                 app:backgroundTint="@null" />

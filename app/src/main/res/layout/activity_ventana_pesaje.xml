@@ -6,7 +6,7 @@
     android:background="@drawable/halloween_screen_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".pesaje.ventanaPesaje">
+    tools:context=".pesaje.VentanaPesaje">
 
 
     <TableLayout
