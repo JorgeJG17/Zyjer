@@ -73,7 +73,7 @@
 
                 <TableRow>
                     <TextView
-                        android:layout_width="160dp"
+                        android:layout_width="@dimen/table_name_width"
                         android:layout_height="wrap_content"
                         android:background="#FFAA32"
                         android:padding="8dp"
@@ -81,7 +81,7 @@
                         android:textColor="#201022"
                         android:textStyle="bold" />
                     <TextView
-                        android:layout_width="64dp"
+                        android:layout_width="@dimen/table_number_width"
                         android:layout_height="wrap_content"
                         android:background="#FFAA32"
                         android:gravity="center"
@@ -90,7 +90,7 @@
                         android:textColor="#201022"
                         android:textStyle="bold" />
                     <TextView
-                        android:layout_width="64dp"
+                        android:layout_width="@dimen/table_number_width"
                         android:layout_height="wrap_content"
                         android:background="#FFAA32"
                         android:gravity="center"
@@ -99,7 +99,7 @@
                         android:textColor="#201022"
                         android:textStyle="bold" />
                     <TextView
-                        android:layout_width="64dp"
+                        android:layout_width="@dimen/table_number_width"
                         android:layout_height="wrap_content"
                         android:background="#FFAA32"
                         android:gravity="center"
@@ -108,7 +108,7 @@
                         android:textColor="#201022"
                         android:textStyle="bold" />
                     <TextView
-                        android:layout_width="80dp"
+                        android:layout_width="@dimen/table_free_width"
                         android:layout_height="wrap_content"
                         android:background="#FFAA32"
                         android:gravity="center"

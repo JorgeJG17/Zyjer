@@ -75,6 +75,7 @@ public class VentanaEntrenar extends AppCompatActivity {
         // Crea un botón para cada nombre recuperado
         for (RutinasTL datos : rutinas) {
             Button boton = new Button(this);
+            boton.setMinHeight(getResources().getDimensionPixelSize(R.dimen.touch_min_height));
             boton.setText(datos.getNombre());
             boton.setTag(Integer.parseInt(datos.getId()));
 

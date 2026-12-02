@@ -55,13 +55,46 @@ public class VentanaEjercicios extends AppCompatActivity {
         copiarDia = findViewById(R.id.bt_copiar_dia);
         copiarEjercicio = findViewById(R.id.bt_copiar_ejercicio);
 
+        if (savedInstanceState != null) {
+            diaActual = savedInstanceState.getInt("diaActual", 1);
+            cargarCompartidos();
+            ArrayList<String> borradores = savedInstanceState.getStringArrayList("borradores");
+            if (borradores != null) {
+                for (int i = 0; i + 4 < borradores.size(); i += 5) {
+                    nuevaFila();
+                    TableRow fila = (TableRow) tabla.getChildAt(tabla.getChildCount() - 1);
+                    for (int j = 0; j < 4; j++) {
+                        ((EditText) fila.getChildAt(j)).setText(borradores.get(i + j));
+                    }
+                    ((CheckBox) fila.getChildAt(4)).setChecked("1".equals(borradores.get(i + 4)));
+                }
+            }
+            if (borradores == null || borradores.isEmpty()) nuevaFila();
+        } else {
+            nuevaFila();
+        }
         mostrarDia();
-        nuevaFila();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(barras.left, barras.top, barras.right, barras.bottom);
             return insets;
         });
+    }
+
+    /** Conserva las filas sin guardar al recrear la pantalla tras girar el telefono. */
+    @Override protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt("diaActual", diaActual);
+        ArrayList<String> borradores = new ArrayList<>();
+        for (int i = 1; i < tabla.getChildCount(); i++) {
+            TableRow fila = (TableRow) tabla.getChildAt(i);
+            if (fila.getTag() != null) continue;
+            for (int j = 0; j < 4; j++) {
+                borradores.add(((EditText) fila.getChildAt(j)).getText().toString());
+            }
+            borradores.add(((CheckBox) fila.getChildAt(4)).isChecked() ? "1" : "0");
+        }
+        outState.putStringArrayList("borradores", borradores);
     }
 
     //Mostramos el dia en el que estamos annadiendo ejercicios y el total de dias de la rutin creada
@@ -163,13 +196,13 @@ public class VentanaEjercicios extends AppCompatActivity {
             while (ejercicios.moveToNext()) {
                 TableRow fila = new TableRow(this);
                 fila.setTag(FILA_COMPARTIDA); //Rellenamos el tag para saber despues que ejercico es compartido y cual nuevo, porque los compartidos no se insertan
-                fila.addView(celda(ejercicios.getString(1), 160));
-                fila.addView(celda(ejercicios.getString(2), 64));
-                fila.addView(celda(ejercicios.getString(3), 64));
-                fila.addView(celda(ejercicios.getString(4), 64));
+                fila.addView(celda(ejercicios.getString(1), R.dimen.table_name_width));
+                fila.addView(celda(ejercicios.getString(2), R.dimen.table_number_width));
+                fila.addView(celda(ejercicios.getString(3), R.dimen.table_number_width));
+                fila.addView(celda(ejercicios.getString(4), R.dimen.table_number_width));
 
                 //Una marca, que indica que es un ejercicio ya guardado y compartido.
-                fila.addView(celda("✓", 80));
+                fila.addView(celda("✓", R.dimen.table_free_width));
 
                 //Insertamos la fila en la posicion 1, justo debajo de la cabecera. Por eso los ejercicios compartidos aparecen arriba y las filas nuevas editables quedan debajo.
                 tabla.addView(fila, 1);
@@ -177,14 +210,14 @@ public class VentanaEjercicios extends AppCompatActivity {
         }
     }
 
-    private TextView celda(String texto, int anchoDp) {
+    private TextView celda(String texto, int anchoRes) {
         TextView vista = new TextView(this);
         vista.setText(texto);
         vista.setTextColor(0xFFFFFFFF);
         vista.setBackgroundResource(R.drawable.border_tabla);
         vista.setGravity(Gravity.CENTER_VERTICAL);
         vista.setPadding(8, 8, 8, 8);
-        vista.setLayoutParams(new TableRow.LayoutParams((int) (anchoDp * getResources().getDisplayMetrics().density),
+        vista.setLayoutParams(new TableRow.LayoutParams(getResources().getDimensionPixelSize(anchoRes),
                 TableRow.LayoutParams.WRAP_CONTENT));
         return vista;
     }
@@ -262,13 +295,13 @@ public class VentanaEjercicios extends AppCompatActivity {
     //metodo para annadir una nueva fila
     private void nuevaFila() {
         TableRow fila = new TableRow(this);
-        EditText nombre = entrada(160, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        EditText series = entrada(64, InputType.TYPE_CLASS_NUMBER);
-        EditText repes = entrada(64, InputType.TYPE_CLASS_NUMBER);
-        EditText peso = entrada(64, InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        EditText nombre = entrada(R.dimen.table_name_width, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        EditText series = entrada(R.dimen.table_number_width, InputType.TYPE_CLASS_NUMBER);
+        EditText repes = entrada(R.dimen.table_number_width, InputType.TYPE_CLASS_NUMBER);
+        EditText peso = entrada(R.dimen.table_number_width, InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         CheckBox libre = new CheckBox(this);
         libre.setBackgroundResource(R.drawable.border_tabla);
-        libre.setLayoutParams(new TableRow.LayoutParams((int) (80 * getResources().getDisplayMetrics().density),
+        libre.setLayoutParams(new TableRow.LayoutParams(getResources().getDimensionPixelSize(R.dimen.table_free_width),
                 TableRow.LayoutParams.WRAP_CONTENT));
         libre.setOnCheckedChangeListener((boton, marcado) -> {
             peso.setEnabled(!marcado);
@@ -283,10 +316,11 @@ public class VentanaEjercicios extends AppCompatActivity {
     }
 
     //Es para crear celdas editables para una nueva fila,ancho de la celda y el tipo de teclado y contenido permitido, los tipos estan en InputType
-    private EditText entrada(int anchoDp, int tipo) {
+    private EditText entrada(int anchoRes, int tipo) {
         EditText campo = new EditText(this);
-        campo.setLayoutParams(new TableRow.LayoutParams((int) (anchoDp * getResources().getDisplayMetrics().density),
+        campo.setLayoutParams(new TableRow.LayoutParams(getResources().getDimensionPixelSize(anchoRes),
                 TableRow.LayoutParams.WRAP_CONTENT));
+        campo.setMinHeight(getResources().getDimensionPixelSize(R.dimen.touch_min_height));
         campo.setBackgroundResource(R.drawable.border_tabla); //fondo
         campo.setPadding(8, 10, 8, 10); //espacio interno
         campo.setSingleLine(true);// una unica linea

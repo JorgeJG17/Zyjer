@@ -20,7 +20,10 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:paddingTop="@dimen/screen_spacing"
+            android:paddingBottom="@dimen/screen_spacing"
+            android:paddingStart="@dimen/content_side_padding"
+            android:paddingEnd="@dimen/content_side_padding">
 
             <TextView
                 android:layout_width="match_parent"

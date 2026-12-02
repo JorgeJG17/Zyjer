@@ -44,6 +44,7 @@ public class VentanaDias extends AppCompatActivity {
         // Crea un botón para cada dia recuperado
         for(int i = 1; i<=dias; i++){
             Button boton = new Button(this);
+            boton.setMinHeight(getResources().getDimensionPixelSize(R.dimen.touch_min_height));
             String nomDia = consultarTipDia(VentanaDias.this,idRutina,i); //TASK 6
             boton.setText("Día "+ i + " " + nomDia); //Mpodificacion en la TASK 6
             boton.setTag(i);

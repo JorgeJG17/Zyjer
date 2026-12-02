@@ -206,6 +206,7 @@ public final class NotificacionesEntrenamiento {
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT); //prioridad compatible con Android antiguos
 
         //Android muestra la notificacion
+        //Solo se  llama desde dos metodos y ambos comprueban lo que indica el error
         NotificationManagerCompat.from(context).notify(ID_NOTIFICACION, notificacion.build());
     }
 

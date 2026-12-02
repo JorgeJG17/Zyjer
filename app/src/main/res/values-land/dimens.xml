@@ -1,3 +1,5 @@
 <resources>
     <dimen name="fab_margin">48dp</dimen>
+    <dimen name="exercise_image_height">180dp</dimen>
+    <dimen name="screen_spacing">12dp</dimen>
 </resources>

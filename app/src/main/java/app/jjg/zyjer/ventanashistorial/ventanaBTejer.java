@@ -54,6 +54,7 @@ public class VentanaBTejer extends AppCompatActivity {
         // Crea un botón para cada nombre recuperado
         for (EjerciciosTL datos : ejercicios) {
             Button boton = new Button(this);
+            boton.setMinHeight(getResources().getDimensionPixelSize(R.dimen.touch_min_height));
             boton.setText(datos.getNombre());
             boton.setTag(Integer.parseInt(datos.getId()));
 

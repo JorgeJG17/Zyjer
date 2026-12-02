@@ -81,18 +81,20 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:minHeight="@dimen/touch_min_height"
             android:textSize="12sp"
             android:background="@drawable/halloween_action_button"
             android:fontFamily="@font/departuremonoregular"
             android:text="Historial"
             app:backgroundTint="@null" />
-        <Button android:id="@+id/bt_eliminar_tarjetas" android:fontFamily="@font/departuremonoregular" app:backgroundTint="@null"  android:background="@drawable/halloween_action_button" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Eliminar" />
-        <Button android:id="@+id/bt_anadir_tarjetas" android:fontFamily="@font/departuremonoregular"  app:backgroundTint="@null"  android:background="@drawable/halloween_action_button" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Añadir" />
+        <Button android:id="@+id/bt_eliminar_tarjetas" android:fontFamily="@font/departuremonoregular" app:backgroundTint="@null"  android:background="@drawable/halloween_action_button" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="@dimen/touch_min_height" android:text="Eliminar" />
+        <Button android:id="@+id/bt_anadir_tarjetas" android:fontFamily="@font/departuremonoregular"  app:backgroundTint="@null"  android:background="@drawable/halloween_action_button" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="@dimen/touch_min_height" android:text="Añadir" />
         </LinearLayout>
         <Button
             android:id="@+id/bt_copiar_tarjetas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:minHeight="@dimen/touch_min_height"
             android:background="@drawable/halloween_action_button"
             android:fontFamily="@font/departuremonoregular"
             android:text="@string/copiar_ejercicio_anterior"

@@ -6,14 +6,13 @@ _Orden y estado de las features. Es la vista de "qué hay hecho, qué toca ahora
 
 _Features completadas, en orden de implementación._
 
-1. **NNN · <Nombre>** — <una línea de qué resuelve>.
-2. **NNN · <Nombre>** — <una línea de qué resuelve>.
+1. **[002 · Interfaz adaptable y fotos de ejercicios](../features/002-interfaz/)** — Interfaz adaptable y visor de fotos con zoom; aceptada por el responsable.
 
 ## Siguiente 🔜
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-3. **NNN · <Nombre>** — <una línea de qué resuelve>.
+_Sin una feature siguiente definida._
 
 ## Backlog / ideas 💡
 

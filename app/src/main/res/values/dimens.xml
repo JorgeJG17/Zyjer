@@ -1,3 +1,12 @@
 <resources>
     <dimen name="fab_margin">16dp</dimen>
+    <dimen name="screen_spacing">16dp</dimen>
+    <dimen name="content_side_padding">16dp</dimen>
+    <dimen name="touch_min_height">48dp</dimen>
+    <dimen name="content_max_width">520dp</dimen>
+    <dimen name="chart_height">192dp</dimen>
+    <dimen name="exercise_image_height">260dp</dimen>
+    <dimen name="table_name_width">160dp</dimen>
+    <dimen name="table_number_width">64dp</dimen>
+    <dimen name="table_free_width">80dp</dimen>
 </resources>

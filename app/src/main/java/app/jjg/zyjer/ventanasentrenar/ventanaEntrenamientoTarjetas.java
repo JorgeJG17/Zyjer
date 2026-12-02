@@ -8,7 +8,8 @@ package app.jjg.zyjer.ventanasentrenar;
 
 import android.content.Intent;
 import android.database.Cursor;
-import android.graphics.BitmapFactory;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -18,9 +19,11 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -47,6 +50,8 @@ import java.util.Locale;
 import app.jjg.zyjer.R;
 import app.jjg.zyjer.database.EjerciciosTL;
 import app.jjg.zyjer.database.Modelo;
+import app.jjg.zyjer.ui.ExerciseImageLoader;
+import app.jjg.zyjer.ui.ZoomableImageView;
 import app.jjg.zyjer.ventanashistorial.VentanaBTejer;
 
 public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
@@ -88,6 +93,26 @@ public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
         pager = findViewById(R.id.pager_ejercicios); //id del ViewPager2,es el que permite deslizar entre tarjetas
         indicador = findViewById(R.id.tv_indicador_tarjetas); //ide del texto tipo: Ejercicio 2 de 5
         cargarEjercicios();//Llamamos para cargar los ejercicios
+        if (savedInstanceState != null) {
+            ejercicioPendienteImagen = savedInstanceState.getInt("ejercicioPendienteImagen", -1);
+            ArrayList<String> cambios = savedInstanceState.getStringArrayList("cambiosTarjetas");
+            if (cambios != null) {
+                for (int i = 0; i + 3 < cambios.size(); i += 4) {
+                    int id = Integer.parseInt(cambios.get(i));
+                    for (EjercicioTarjeta ejercicio : ejercicios) {
+                        if (ejercicio.id != id) continue;
+                        boolean cambioPendiente = !ejercicio.series.equals(cambios.get(i + 1))
+                                || !ejercicio.repes.equals(cambios.get(i + 2))
+                                || !ejercicio.peso.equals(cambios.get(i + 3));
+                        ejercicio.series = cambios.get(i + 1);
+                        ejercicio.repes = cambios.get(i + 2);
+                        ejercicio.peso = cambios.get(i + 3);
+                        if (cambioPendiente) programarGuardado(ejercicio);
+                        break;
+                    }
+                }
+            }
+        }
 
         //Una ves tengamos los ejercicos cargados, creamos el adapter
         //le pasamos la lista de ejercicios y
@@ -114,6 +139,10 @@ public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
                 confirmarEliminarImagen(ejercicio);
             }
 
+            @Override public void alVerImagen(EjercicioTarjeta ejercicio) {
+                mostrarVisorImagen(ejercicio.rutaImagen);
+            }
+
             //El adaptador detecta la pulsacion, pero la Activity decide las opciones de orden.
             @Override public void alSolicitarReordenar(EjercicioTarjeta ejercicio) {
                 mostrarDialogoReordenar(ejercicio);
@@ -122,12 +151,15 @@ public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
 
         //se conectan viewPager2 y el adaptador:
         pager.setAdapter(adapter);
+        if (savedInstanceState != null) {
+            pager.setCurrentItem(savedInstanceState.getInt("paginaActual", 0), false);
+        }
 
         //un listener para saber cuándo cambia la tarjeta visible comienza en 0
         pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override public void onPageSelected(int position) { actualizarIndicador(position); }
         });
-        actualizarIndicador(0);
+        actualizarIndicador(pager.getCurrentItem());
 
         //estas lineaa es equivalente a usar android:onClick en XML, pero esta vez lo hacemos desde Java
         findViewById(R.id.bt_historial_tarjetas).setOnClickListener(v -> abrirHistorial());
@@ -135,6 +167,75 @@ public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
         findViewById(R.id.bt_anadir_tarjetas).setOnClickListener(v -> mostrarDialogoAnadir());
         findViewById(R.id.bt_copiar_tarjetas).setOnClickListener(v -> mostrarDialogoCopiar());
         findViewById(R.id.bt_copiar_tarjetas).setEnabled(dia > 1);
+    }
+
+    /** Conserva la tarjeta visible y los cambios aun pendientes al girar el telefono. */
+    @Override protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt("paginaActual", pager == null ? 0 : pager.getCurrentItem());
+        outState.putInt("ejercicioPendienteImagen", ejercicioPendienteImagen);
+        ArrayList<String> cambios = new ArrayList<>();
+        for (EjercicioTarjeta ejercicio : ejercicios) {
+            cambios.add(String.valueOf(ejercicio.id));
+            cambios.add(ejercicio.series);
+            cambios.add(ejercicio.repes);
+            cambios.add(ejercicio.peso);
+        }
+        outState.putStringArrayList("cambiosTarjetas", cambios);
+    }
+
+    @Override protected void onStop() {
+        // El guardado diferido no debe perderse al girar o abandonar esta pantalla.
+        for (EjercicioTarjeta ejercicio : new ArrayList<>(pendientes)) {
+            guardadoDiferido.removeCallbacksAndMessages(ejercicio);
+            guardarEjercicio(ejercicio);
+        }
+        pendientes.clear();
+        super.onStop();
+    }
+
+    @Override protected void onDestroy() {
+        guardadoDiferido.removeCallbacksAndMessages(null);
+        super.onDestroy();
+    }
+
+    /** Abre la foto en un dialogo completo y conserva la tarjeta actual al cerrarlo. */
+    private void mostrarVisorImagen(String ruta) {
+        android.util.DisplayMetrics metrics = getResources().getDisplayMetrics();
+        Bitmap bitmap = ExerciseImageLoader.load(ruta, metrics.widthPixels, metrics.heightPixels);
+        if (bitmap == null) return;
+
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setBackgroundColor(Color.rgb(23, 16, 30));
+        int spacing = getResources().getDimensionPixelSize(R.dimen.screen_spacing);
+        container.setPadding(spacing, spacing, spacing, spacing);
+        ZoomableImageView image = new ZoomableImageView(this);
+        image.setContentDescription("Imagen del ejercicio. Toca dos veces para alternar el zoom");
+        image.setImageBitmap(bitmap);
+        container.addView(image, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        TextView help = new TextView(this);
+        help.setText("Pellizca para ampliar, arrastra y toca dos veces para alternar el zoom");
+        help.setTextColor(Color.WHITE);
+        help.setPadding(0, spacing, 0, spacing);
+        container.addView(help);
+        Button close = new Button(this);
+        close.setText("Cerrar imagen");
+        close.setMinHeight(getResources().getDimensionPixelSize(R.dimen.touch_min_height));
+        container.addView(close);
+
+        AlertDialog dialog = new AlertDialog.Builder(this).setView(container).create();
+        close.setOnClickListener(v -> dialog.dismiss());
+        dialog.setOnDismissListener(ignored -> image.setImageDrawable(null));
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            dialog.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                    WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            dialog.getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT,
+                    WindowManager.LayoutParams.MATCH_PARENT);
+        }
     }
 
     //En este metodo cargamos los datos necesarios
@@ -157,10 +258,14 @@ public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
 
 
     private void programarGuardado(EjercicioTarjeta ejercicio) {
+        if (!pendientes.contains(ejercicio)) pendientes.add(ejercicio);
         //guardadoDiferido es un Handler: permite ejecutar algo en el hilo principal, ahora o más tarde.
         guardadoDiferido.removeCallbacksAndMessages(ejercicio); //cancela el guardado pendiente de ese ejercicio concreto, Si el usuario escribe 1, 10, 100, no escribe tres veces en base de datos: solo guarda el resultado final tras 750 ms sin cambios.
         //hora exacta de ejecucion, cuando llegue al tiempo indicado RETARDO_GUARDADO_MS, ejeuctara guardarEjercicio
-        guardadoDiferido.postAtTime(() -> guardarEjercicio(ejercicio), ejercicio,
+        guardadoDiferido.postAtTime(() -> {
+            pendientes.remove(ejercicio);
+            guardarEjercicio(ejercicio);
+        }, ejercicio,
                 android.os.SystemClock.uptimeMillis() + RETARDO_GUARDADO_MS);
     }
 
@@ -503,7 +608,7 @@ public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
     //imagina que crea 5 tarjetas y esas 5 las usa para ir mostrando los 50 ejercicos, es un ejemplo absurdo para explicarlo
     private static class TarjetasAdapter extends RecyclerView.Adapter<TarjetasAdapter.Holder> {
         //Detecta eventos pero no decide que hacer en ellos, por eso usmaos una interface
-        interface Eventos { void alEditar(EjercicioTarjeta ejercicio); void alElegirImagen(EjercicioTarjeta ejercicio); void alBorrarImagen(EjercicioTarjeta ejercicio); void alSolicitarReordenar(EjercicioTarjeta ejercicio); }
+        interface Eventos { void alEditar(EjercicioTarjeta ejercicio); void alElegirImagen(EjercicioTarjeta ejercicio); void alBorrarImagen(EjercicioTarjeta ejercicio); void alVerImagen(EjercicioTarjeta ejercicio); void alSolicitarReordenar(EjercicioTarjeta ejercicio); }
 
         private final List<EjercicioTarjeta> datos;
         private final Eventos eventos;
@@ -533,11 +638,16 @@ public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
 
             //Si no hay ruta o el archivo ya no existe, pinta un icono generico de galeria
             //Si existe, lee el archivo y lo transforma en un Bitmap que ImageView puede mostrar
-            if (ejercicio.rutaImagen == null || !new File(ejercicio.rutaImagen).exists()) {
+            int width = h.imagen.getResources().getDisplayMetrics().widthPixels;
+            int height = h.imagen.getResources().getDimensionPixelSize(R.dimen.exercise_image_height);
+            Bitmap bitmap = ExerciseImageLoader.load(ejercicio.rutaImagen, width, height);
+            if (bitmap == null) {
                 h.imagen.setImageResource(android.R.drawable.ic_menu_gallery);
             } else {
-                h.imagen.setImageBitmap(BitmapFactory.decodeFile(ejercicio.rutaImagen));
+                h.imagen.setImageBitmap(bitmap);
             }
+            h.imagen.setOnClickListener(bitmap == null ? null : v -> eventos.alVerImagen(ejercicio));
+            h.imagen.setClickable(bitmap != null);
 
             //Vuelve a crear los listeners para este ejercicio concreto
             h.conectarWatchers(ejercicio);
@@ -611,6 +721,7 @@ public class VentanaEntrenamientoTarjetas extends AppCompatActivity {
     private final Modelo modelo = new Modelo(); //acceso a la bsd
     private final Handler guardadoDiferido = new Handler(Looper.getMainLooper()); //para realizar la espera antes de guardar
     private final List<EjercicioTarjeta> ejercicios = new ArrayList<>(); //lista en memoria de tarjetas completas
+    private final List<EjercicioTarjeta> pendientes = new ArrayList<>();
     private int idRutina;
     private int dia;
     private int ejercicioPendienteImagen = -1; //sabe a que ejercicio asignar el resultado del selector de imagen
